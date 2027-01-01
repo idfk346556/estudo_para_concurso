@@ -165,5 +165,22 @@
   "m": "Materiais e soldagem",
   "o": "ia",
   "g": 1
+ },
+ {
+  "q": "Uma máquina de massa igual a 200 kg é sustentada por uma base elástica com rigidez equivalente de 20 kN/m e amortecimento desprezível. Em regime permanente de operação, a máquina é submetida a uma força harmônica dada por F(t) = 600 · cos(5t), em que F é expressa em newtons e t em segundos. A amplitude do deslocamento do sistema em regime permanente, em mm, é igual a",
+  "a": [
+   "15",
+   "24",
+   "30",
+   "40",
+   "60"
+  ],
+  "c": 3,
+  "f": "ωn = √(k / m); r = ω / ωn; X₀ = F₀ / k; X = X₀ / |1 - r²|",
+  "r": "Frequência natural: ωn = √(20.000 / 200) = 10 rad/s\nRazão de frequências: r = 5 / 10 = 0,5\nDeflexão estática: X₀ = 600 / 20.000 = 0,03 m = 30 mm\nAmplitude em regime permanente: X = 30 / |1 - 0,5²| = 30 / 0,75 = 40 mm\nResposta: 40",
+  "k": "O erro clássico consiste em esquecer o fator de amplificação dinâmica e marcar a deflexão estática (30 mm), ou usar erroneamente (1 - r) no denominador, encontrando 60 mm.",
+  "m": "Vibrações",
+  "o": "ia",
+  "g": 1
  }
 ]
