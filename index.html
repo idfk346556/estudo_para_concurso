@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#073b47">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo para Concurso</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffbe0b'/%3E%3Cpath d='M12 44A20 20 0 0 1 52 44' fill='none' stroke='%23073b47' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M32 44L42 29' stroke='%23073b47' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='6.5' fill='%23073b47'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f2;--card:#fff;--ink:#0d2b30;--mut:#557075;--line:#cbdad8;--deep:#06444d;--sun:#ffc21c;--ok:#137a4b;--no:#b3362b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08191c;--card:#10272b;--ink:#e4efee;--mut:#94adb0;--line:#264348;--deep:#0c4f59;--ok:#55cf94;--no:#ff8b7e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:16px}
+.w{max-width:760px;margin:auto}
+h1{margin:0;font-size:1.3rem}h2{font-size:1.15rem}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+button,select,a.b{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;text-decoration:none}
+nav button{background:none;border:0;color:#fff;white-space:nowrap}
+nav button[aria-current]{background:#fff;color:#06444d}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.go{background:var(--sun);color:#1d1600;border:0;font-weight:700}
+.big{width:100%;padding:20px;font-size:1.3rem;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats b{display:block;font-size:1.7rem}
+.alt{display:block;width:100%;text-align:left;margin:6px 0}
+.alt.ok{border:2px solid var(--ok)}.alt.no{border:2px solid var(--no)}.alt.sel{border:2px solid var(--sun)}
+.mut{color:var(--mut)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{background:var(--ok)}.bar u{background:var(--no)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal>*{text-align:center;padding:6px 0;font-size:.85rem}
+.cal .on{background:#3b6fd8;border-color:#3b6fd8;color:#fff;font-weight:700}
+#rel{position:sticky;top:0;background:var(--deep);color:#fff;padding:10px;border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mat{border-left:6px solid var(--c)}.mat h2,.tag{color:var(--c);font-weight:700}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+.pizza{width:160px;height:160px;border-radius:50%;margin:8px auto}
+#festa{position:fixed;inset:0;z-index:9;background:#06292ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.tanque{width:120px;height:150px;border:5px solid #fff;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end}
+.tanque i{width:100%;height:0;background:#ffc21c;animation:enche 1.4s ease-out forwards}
+.gota{width:26px;height:26px;background:#ffc21c;border-radius:0 50% 50% 50%;transform:rotate(45deg);animation:cai .5s ease-in 3}
+#festa b{font-size:3rem}
+@keyframes enche{to{height:85%}}
+@keyframes cai{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.gota{animation:none}.tanque i{animation:none;height:85%}}
+.res{border-left:4px solid var(--sun);padding-left:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* painel de instrumentos */
+:root{--bg:#e7edee;--card:#fbfdfd;--line:#c3d1d3;--deep:#073b47;--sun:#ffbe0b;--azul:#2f6bd8}
+@media(prefers-color-scheme:dark){:root{--bg:#06171c;--card:#0d252c;--line:#224149;--deep:#0a3742;--azul:#5b93f5}}
+body{font-family:Barlow,"Segoe UI",system-ui,sans-serif;font-size:17px}
+h1,h2,summary,.stats b,.big,#festa b,#rel{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:14px 16px 0;border-bottom:4px solid var(--sun)}
+h1{font-size:1.6rem;letter-spacing:.01em}
+h2{margin:0 0 10px;font-size:1.3rem;line-height:1.2}
+nav{gap:2px;margin-top:10px;scrollbar-width:none}
+nav button{border-radius:8px 8px 0 0;padding:9px 14px;font-weight:500;opacity:.8}
+nav button[aria-current]{background:var(--sun);color:#1d1600;opacity:1;font-weight:600}
+main{padding:20px 16px 32px}
+.card{border-radius:14px;padding:18px;margin-bottom:14px}
+button,select,a.b{min-height:44px;border-radius:10px}
+a.b{display:inline-flex;align-items:center}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+button:active{transform:translateY(1px)}
+.cal>span{border-radius:8px}
+.cal .on{background:var(--azul);border-color:var(--azul)!important}
+.stats{padding:0;background:var(--deep);color:#fff;border:0;overflow:hidden}
+.stats>div{padding:14px 4px;border-left:1px solid #ffffff26;font-size:.9rem}
+.stats>div:first-child{border:0}
+.stats b{font-size:2.1rem;line-height:1.1}
+.medidor{display:flex;align-items:center;gap:18px}
+.medidor svg{width:150px;flex:none}
+.medidor h2{margin:0}
+.medidor p{margin:4px 0 0}
+.alt{padding:12px 14px;line-height:1.4}
+.alt.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.alt.no{background:color-mix(in srgb,var(--no) 14%,var(--card))}
+.big{min-height:64px;border-radius:14px;box-shadow:0 4px 0 #b98700}
+.big[data-go]{position:sticky;bottom:12px;z-index:4}
+.bar{height:10px;border-radius:9px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--azul);vertical-align:-3px;margin-right:6px}
+.mat{border-left-width:8px}
+@media(max-width:420px){.medidor svg{width:124px}.stats b{font-size:1.7rem}}
+.vids{margin:0 0 16px;padding-left:28px;font-size:.95rem}.vids li{margin:6px 0}.vids a{color:var(--azul)}
+.selo{font-size:.75rem;border:1px solid var(--sun);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.fig{max-width:100%;border-radius:8px;background:#fff}
+.sem{border-top:1px solid var(--line);padding:4px 0}.sem summary .mut{font-weight:400;font-size:.95rem}.sem.agora{border:2px solid var(--sun);border-radius:10px;padding:4px 12px;margin:6px 0}
+dl{margin:8px 0 12px}dt{font-weight:600;margin-top:8px}dd{margin:0}
+.alt.b{border:1px solid var(--line);border-radius:10px}.alt.b.ok{border:2px solid var(--ok)}.alt.b.no{border:2px solid var(--no)}
+.passos{margin:0 0 16px;padding-left:22px}.passos li{margin:0 0 12px;padding-left:4px}.passos div{margin-top:2px}.formula{background:var(--bg);border-radius:8px;padding:8px 12px;margin:6px 0;width:fit-content;max-width:100%}
+sup,sub{line-height:0;font-size:.75em}
+.abas{justify-content:start;gap:10px;margin-bottom:24px}
+button:disabled{opacity:.5;cursor:default}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin:0 0 32px}
+.mats button{text-align:left;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:0;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.mats b{line-height:1.25;font-weight:600}.mats span{font-size:.9rem;color:var(--mut)}
+body.foco header{display:none}body.foco main{padding-top:0;padding-bottom:0}
+.topo{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:14px;background:var(--bg);margin:0 -16px;padding:12px 16px;border-bottom:3px solid var(--c);line-height:1.35}
+.topo button{border:0;background:none;width:48px;height:48px;padding:0;margin-left:-10px;display:grid;place-items:center;border-radius:50%}.topo .tag{font-size:1.1rem}
+.so{padding:24px 0}.enun{margin:0 0 24px;font-size:1.1rem;line-height:1.6}.so .fig{display:block;margin:0 auto 24px}.so details{margin-bottom:20px}
+.alts{display:grid;gap:12px}.alts .alt{margin:0;padding:14px 16px}.so .res{margin-top:32px}
+.pe{position:sticky;bottom:0;background:var(--bg);margin:0 -16px;padding:12px 16px 16px;border-top:1px solid var(--line)}.pe button{width:100%;min-height:54px;font-size:1.1rem}
+
+/* acabamento */
+.mat,.tag,.mats button,.topo,[style*="--c:"]{--ct:color-mix(in srgb,var(--c) 84%,#000)}
+@media(prefers-color-scheme:dark){.mat,.tag,.mats button,.topo,[style*="--c:"]{--ct:color-mix(in srgb,var(--c) 68%,#fff)}}
+.mat h2,.tag{color:var(--ct)}
+header .w{max-width:728px}
+main>p:first-child{margin-top:0}
+nav{--e:0px;--d:0px;mask-image:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--d)),transparent)}
+nav.esq{--e:36px}nav.dir{--d:36px}
+progress{appearance:none;display:block;width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:var(--line);margin:0 0 20px}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--sun);border-radius:9px}progress::-moz-progress-bar{background:var(--sun);border-radius:9px}
+.linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 6px}.linha h2{margin:0}.linha .mut{white-space:nowrap}.card.mat>.linha{margin:0 0 8px}
+.cal{gap:6px;margin-top:12px}.cal .d{border-radius:8px;padding:8px 0;font-variant-numeric:tabular-nums}.cal .d:not(.on){color:var(--mut)}
+.cal .hoje{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--sun)}.cal .hoje:not(.on){color:var(--ink);font-weight:600}
+@media(prefers-color-scheme:dark){.cal .on{background:#3567c9}}
+.graf{display:flex;align-items:center;gap:24px}.graf .pizza{width:132px;height:132px;margin:4px 0;flex:none}
+.leg p{margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}.leg b{font-size:1.25rem}
+.big{margin:0 0 20px}.big[data-go]{min-height:58px;padding:14px;box-shadow:0 4px 0 #b98700,0 2px 0 12px var(--bg)}
+.row>select{flex:1 1 180px;min-width:0}
+summary{list-style:none;position:relative;padding-left:24px}summary::-webkit-details-marker{display:none}
+summary::before{content:"";position:absolute;left:4px;top:1.02em;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+.mes{padding:8px 18px}.mes>summary{font-size:1.15rem}.mes[open]{padding-bottom:16px}.mes>.mut{margin:0 0 12px 24px}
+.sem.agora{padding:6px 14px 10px;margin:10px 0}.sem:has(+.agora),.agora+.sem{border-color:transparent}
+.alvo{margin:10px 0;padding-left:12px;border-left:4px solid var(--c);line-height:1.4}.alvo label{display:flex;gap:10px;align-items:flex-start}.alvo input{flex:none;margin:3px 0 0}
+dl{display:grid;gap:12px;margin:16px 0 8px}dt{margin:0}dd{color:var(--mut)}
+@media(min-width:620px){dl>div{display:grid;grid-template-columns:150px 1fr;gap:16px}}
+.fx{margin-bottom:24px;gap:10px}.fx button{min-height:54px;justify-content:center;padding:8px 14px}
+.fx button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 78%,#000);color:#fff}
+.formulao{font:700 clamp(1.7rem,7vw,2.3rem)/1.25 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--ct);margin:10px 0 20px;text-align:center;overflow-wrap:anywhere}
+.termo{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:4px 8px;margin-bottom:12px}.termo label{font-weight:600;font-size:1.15rem}.termo input{min-height:46px}.termo span{grid-column:2;color:var(--ok)}
+.tema{border-top:1px solid var(--line);padding:10px 0 12px}.tema:last-child{padding-bottom:0}.tema .row{flex-wrap:nowrap;margin:0}
+.tema a.b{border:0;background:none;padding:0;color:var(--mut);font-size:.95rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.tema label{font-weight:500;padding:8px 0}
+.vids{list-style:none;margin:0 0 0 27px;padding:0}.vids li{position:relative;padding-left:18px;margin:0 0 8px;line-height:1.45}
+.vids li::before{content:"";position:absolute;left:0;top:.42em;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:var(--ct)}
+.vids a{text-decoration:none}.vids a:hover{text-decoration:underline}.selo{border:0;background:color-mix(in srgb,var(--sun) 24%,var(--card));padding:2px 8px}
+@media(max-width:420px){.mats{grid-template-columns:1fr 1fr}.graf{gap:18px}}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+.evo{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}.evo text{font-size:11px;fill:var(--mut);font-variant-numeric:tabular-nums}.evo .ln{fill:var(--taxa)}
+:root{--taxa:#2459bd}@media(prefers-color-scheme:dark){:root{--taxa:#ffd35c}}
+.leg2{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;font-size:.95rem}.leg2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}.leg2 .lin{width:18px;height:3px;background:var(--taxa);vertical-align:4px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Estudo para Concurso</h1><nav></nav></div></header>
+<main class="w"></main>
+<script>
+// Questões geradas por IA. c = índice da correta
+const Q=[
+{m:"Mecânica dos fluidos",q:"Qual a pressão manométrica a 10 m de profundidade em água (ρ = 1000 kg/m³, g = 10 m/s²)?",a:["1 kPa","10 kPa","100 kPa","200 kPa","1000 kPa"],c:2,f:"p = ρ·g·h"},
+{m:"Termodinâmica",q:"Qual o rendimento de um ciclo de Carnot entre 600 K e 300 K?",a:["25%","50%","60%","75%","100%"],c:1,f:"η = 1 − Tf/Tq"},
+{m:"Resistência dos materiais",q:"Uma barra de 100 mm² sofre tração de 10 kN. Qual a tensão normal?",a:["1 MPa","10 MPa","50 MPa","100 MPa","1000 MPa"],c:3,f:"σ = F/A"},
+{m:"Transferência de calor",q:"Parede plana: k = 1 W/m·K, L = 0,2 m, A = 10 m², ΔT = 20 K. Qual a taxa de calor?",a:["1000 W","100 W","200 W","400 W","2000 W"],c:0,f:"q = k·A·ΔT/L"},
+{m:"Elementos de máquinas",q:"Um eixo transmite 100 N·m a 50 rad/s. Qual a potência?",a:["0,5 kW","2 kW","2,5 kW","50 kW","5 kW"],c:4,f:"P = T·ω"},
+{m:"Mecânica dos fluidos",q:"Em escoamento incompressível, o diâmetro do tubo cai pela metade. A velocidade:",a:["cai pela metade","dobra","triplica","quadruplica","não muda"],c:3,f:"A₁·V₁ = A₂·V₂"}];
+const RES=[
+["p = 1000 × 10 × 10 = 100 000 Pa = 100 kPa.","Pressão manométrica não soma a atmosférica. A absoluta seria cerca de 200 kPa, o distrator clássico."],
+["η = 1 − 300/600 = 0,5, ou seja, 50%.","Use sempre temperaturas em kelvin."],
+["A = 100 mm². σ = 10 000 N / 100 mm² = 100 MPa.","N/mm² é igual a MPa, o que poupa conversão."],
+["q = 1 × 10 × 20 / 0,2 = 1000 W.","A resistência térmica é L/(kA) = 0,02 K/W."],
+["P = 100 × 50 = 5000 W = 5 kW.","Se vier em rpm, converta antes: ω = 2πn/60."],
+["A área é proporcional a D². Com D/2 a área vira A/4, então V₂ = 4·V₁.","A pegadinha é responder que dobra, esquecendo o quadrado."]];
+Q.forEach((q,i)=>{q.id=i;q.o="ia";q.r=RES[i][0];q.k=RES[i][1]});
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function add(x){const id="c:"+x.q;if(Q.some(q=>q.id==id)||(S.del||[]).includes(x.q))return;Q.push({id,d:x.d,t:x.t?esc(x.t):"",img:x.img?esc(x.img):"",g:x.g,o:x.o=="ia"?"ia":"ces",c:+x.c,a:x.a.map(esc),m:esc(x.m),q:esc(x.q),f:esc(x.f),r:esc(Array.isArray(x.r)?x.r.join("\n"):x.r),k:esc(x.k)})}
+const TEMAS=["Mecânica dos fluidos","Termodinâmica","Transferência de calor","Resistência dos materiais","Elementos de máquinas","Materiais e soldagem","Vibrações","Máquinas de fluxo","Português","Inglês"];
+let S={h:[],f:[],t:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("sonda")))}catch(e){}
+(S.imp||[]).forEach(add);
+const save=()=>{try{localStorage.setItem("sonda",JSON.stringify(S))}catch(e){}};
+const M=document.querySelector("main"),N=document.querySelector("nav");
+const dia=(d=new Date())=>d.toLocaleDateString("sv");
+const atras=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+let tab="Início",cur,sim,timer,config=location.hash=="#config",org="ia",so="ces",per="Semana",sel=new Date();
+// arruma a escrita matemática: sqrt, ^2, pi, tau_max, <=
+const GR={pi:"π",tau:"τ",sigma:"σ",rho:"ρ",mu:"μ",omega:"ω",eta:"η",delta:"δ",Delta:"Δ",theta:"θ",alpha:"α",beta:"β",epsilon:"ε",gamma:"γ",lambda:"λ"};
+const mx=t=>String(t||"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/&#60;=/g,"≤").replace(/&#62;=/g,"≥").replace(/\bsqrt\s*(?=\()/gi,"√")
+ .replace(/(?<![A-Za-zÀ-ÿ])(pi|tau|sigma|rho|mu|omega|eta|[dD]elta|theta|alpha|beta|epsilon|gamma|lambda)(?![A-Za-zÀ-ÿ])/g,(_,g)=>GR[g])
+ .replace(/\^(?:\{([^{}]+)\}|\(([^()]+)\)|([-−+]?\d+(?:[.,]\d+)?|[A-Za-z]))/g,(_,a,b,c)=>`<sup>${a||b||c}</sup>`)
+ .replace(/([A-Za-zΑ-Ωα-ω])_(?:\{([^{}]+)\}|([A-Za-zÀ-ÿ0-9]+))/g,(_,l,a,b)=>`${l}<sub>${a||b}</sub>`).replace(/\s*\*\s*/g," · ");
+// separa a resolução em passos numerados, com uma conta por linha
+function passos(r){let t=String(r||"").replace(/\r/g,"").replace(/&#60;=/g,"≤").replace(/&#62;=/g,"≥").trim();
+ if(/^1[).]\s/.test(t))for(let n=2;;n++){const x=new RegExp("\\s+(?="+n+"[).]\\s+[A-ZÀ-Ý])"),p=t.search(x);if(p<0)break;t=t.slice(0,p)+"\n"+t.slice(p).trimStart()}
+ const l=t.split(/\n+/).map(x=>x.trim()).filter(Boolean),num=/^(?:(?:passo|etapa)\s*)?\d{1,2}\s*[).:\-]\s+/i,tem=l.some(x=>num.test(x)),g=[];
+ l.forEach(x=>{if(!g.length||!tem||num.test(x))g.push([x.replace(num,"")]);else g[g.length-1].push(x)});
+ if(g.length<2&&(g[0]||[]).length<2)return `<p>${mx(t)}</p>`;
+ return `<ol class="passos">${g.map(([a,...b])=>{const m=a.match(/^([^:=]{3,90}):\s*(.*)$/);return `<li>${m?`<b>${mx(m[1])}</b>${m[2]?`<div>${mx(m[2])}</div>`:""}`:mx(a)}${b.map(x=>`<div>${mx(x)}</div>`).join("")}</li>`}).join("")}</ol>`}
+const explica=q=>`<p><b>Como resolver</b></p>${q.r?passos(q.r):"<p>Sem resolução cadastrada.</p>"}${q.f?`<p><b>${q.f.replace(/&#\d+;/g,"").includes(";")?"Fórmulas":"Fórmula"}</b></p>${q.f.split(/;(?<!&#\d+;)\s*|\n+/).filter(Boolean).map(x=>`<div class="formula">${mx(x)}</div>`).join("")}`:""}${q.k?`<p><b>Comentário da IA</b><br>${mx(q.k)}</p>`:""}`;
+const pl=(n,a,b)=>n+" "+(n==1?a:b);
+const fig=q=>q.img?`<img class="fig" src="${q.img}" alt="Figura da questão">`:"";
+const texto=q=>q.t?`<details><summary>Ler o texto base</summary><div style="white-space:pre-line">${q.t}</div></details>`:"";
+const by=id=>Q.find(q=>q.id==id);
+const COR={"Termodinâmica":"#e0662b","Mecânica dos fluidos":"#1f87d6","Transferência de calor":"#d6404e","Resistência dos materiais":"#8a63d2","Elementos de máquinas":"#22966a","Materiais e soldagem":"#a9761f","Vibrações":"#c7458f","Máquinas de fluxo":"#1598a3","Português":"#6b8e23","Inglês":"#5b6ee1","Dinâmica e mecanismos":"#c2571a","Instrumentação e eletricidade":"#b08900","Segurança do trabalho":"#2e8b57"};
+const cor=m=>`style="--c:${COR[m]||"#6a8288"}"`;
+function materias(certo){const n={};S.h.forEach(x=>{const q=by(x.i);if(!q)return;const v=n[q.m]??={v:0,t:0};v.t++;if(!!x.ok==certo)v.v++});
+ const l=Object.entries(n).filter(x=>x[1].v).sort(([,a],[,b])=>(b.t>2)-(a.t>2)||b.v/b.t-a.v/a.t||b.t-a.t),
+ um=([m,x])=>`<p class="linha" ${cor(m)}><span class="tag">${m}</span><span class="mut">${Math.round(100*x.v/x.t)}% (${x.v} de ${x.t})</span></p><div class="bar"><i style="width:${100*x.v/x.t}%;background:${COR[m]||"#6a8288"}"></i></div>`;
+ return `<div class="card"><h2>Matérias em que você mais ${certo?"acerta":"erra"}</h2>${l.length?l.slice(0,5).map(um).join("")+(l.length>5?`<details style="margin-top:12px"><summary>Ver mais ${l.length-5}</summary>${l.slice(5).map(um).join("")}</details>`:""):`<p class="mut">Nenhum ${certo?"acerto":"erro"} registrado ainda.</p>`}</div>`}
+// evolução: barras de acertos e erros, com a linha da taxa de acerto. Por dia no começo, depois por semana
+function evolucao(){const h=[...S.h].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),topo='<div class="card"><h2>Sua evolução</h2>';
+ if(!h.length)return topo+'<p class="mut">Faça a primeira questão para começar o gráfico.</p></div>';
+ const D=t=>new Date(t+"T12:00"),mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),hj=D(dia()),ini=D(h[0].d),sem=Math.round((hj-ini)/864e5)>=14,passo=sem?7:1,
+ base=d=>sem?mais(d,-((d.getDay()+6)%7)):d,fim=base(hj),max=sem?10:7,g=[];
+ for(let d=fim;g.length<max&&(g.length<4||d>=base(ini));d=mais(d,-passo)){const a=dia(d),b=dia(mais(d,passo)),x=h.filter(x=>x.d>=a&&x.d<b),ok=x.filter(x=>x.ok).length;g.unshift({d,t:x.length,ok})}
+ const pico=Math.max(4,...g.map(x=>x.t)),teto=Math.ceil(pico/4)*4,L=30,R=326,T=14,B=168,w=(R-L)/g.length,y=v=>B-(B-T)*v,cx=i=>L+w*(i+.5),bw=Math.min(30,w*.62),
+ pts=g.map((x,i)=>x.t?{x:cx(i),y:y(x.ok/x.t),p:Math.round(100*x.ok/x.t)}:null).filter(Boolean),rot=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+ const grade=[0,.25,.5,.75,1].map(v=>`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${teto*v}</text><text x="${R+6}" y="${y(v)+4}" class="ln">${100*v}%</text>`).join("");
+ const barras=g.map((x,i)=>{const a=(B-T)*x.ok/teto,e=(B-T)*(x.t-x.ok)/teto,X=cx(i)-bw/2;return `<g><title>${sem?"Semana de ":""}${rot(x.d)}: ${x.ok} de ${x.t} certas</title>${x.ok?`<rect x="${X}" y="${B-a}" width="${bw}" height="${a}" fill="var(--ok)"/>`:""}${x.t-x.ok?`<rect x="${X}" y="${B-a-e}" width="${bw}" height="${Math.max(1,e-(x.ok?1.5:0))}" fill="var(--no)"/>`:""}</g>${sem&&(g.length-1-i)%2&&g.length>7?"":`<text x="${cx(i)}" y="${B+17}" text-anchor="middle">${rot(x.d)}</text>`}`}).join("");
+ const at=g.filter(x=>x.t),meio=at.length>>1,tx=l=>{const t=l.reduce((s,x)=>s+x.t,0);return Math.round(100*l.reduce((s,x)=>s+x.ok,0)/t)};
+ let frase=`O gráfico cresce conforme você estuda.`;
+ if(at.length>3){const a=tx(at.slice(0,meio)),b=tx(at.slice(meio)),r=sem?"as primeiras e as últimas semanas":"os primeiros e os últimos dias";frase=b>a?`Você melhorou: a taxa de acerto subiu de ${a}% para ${b}%, comparando ${r} do gráfico.`:b<a?`A taxa de acerto foi de ${a}% para ${b}%, comparando ${r} do gráfico. Vale revisar os erros.`:`A taxa de acerto está estável em ${b}%.`}
+ return topo+`<p class="leg2"><span><i style="background:var(--ok)"></i>Acertos</span><span><i style="background:var(--no)"></i>Erros</span><span><i class="lin"></i>Taxa de acerto</span></p>
+ <svg class="evo" viewBox="0 0 360 192" role="img" aria-label="Questões e taxa de acerto por ${sem?"semana":"dia"}. ${g.filter(x=>x.t).map(x=>rot(x.d)+": "+x.ok+" de "+x.t).join("; ")}">${grade}${barras}<polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="var(--card)" stroke-width="6" stroke-linejoin="round"/><polyline points="${pts.map(p=>p.x+","+p.y).join(" ")}" fill="none" stroke="var(--taxa)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--taxa)" stroke="var(--card)" stroke-width="2"><title>${p.p}% de acerto</title></circle>`).join("")}</svg>
+ <p class="mut" style="margin:10px 0 0">${frase} Cada barra é ${sem?"uma semana":"um dia"}.</p></div>`}
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}};
+const chave=()=>guarda("key-g")||guarda("gkey");
+// repositório deduzido do endereço do GitHub Pages
+const repo=()=>{const g=guarda("repo");if(g)return g;const h=location.hostname;if(!h.endsWith(".github.io"))return "";return h.split(".")[0]+"/"+(location.pathname.split("/").filter(x=>x&&!x.endsWith(".html"))[0]||h)};
+const un=t=>new DOMParser().parseFromString(t,"text/html").documentElement.textContent;
+const valida=x=>x&&x.q&&Array.isArray(x.a)&&x.a.length==5&&Number.isInteger(+x.c)&&x.a[x.c]!=null;
+let aviso="",banco={},lido="";
+let iaN=null,enviando=false;
+const pend=()=>(S.imp||[]).filter(x=>x.o=="ia"&&!x.d&&!(S.ok||[]).includes(x.q));
+// grava as questões geradas em questoes-ia.json no repositório
+async function gravar(de_novo){const tk=guarda("ghtoken"),rp=repo();if(!tk||!rp)return false;
+ const u=`https://api.github.com/repos/${rp}/contents/questoes-ia.json`,H={Authorization:"Bearer "+tk,Accept:"application/vnd.github+json"};
+ const r=await fetch(u,{headers:H,cache:"no-store"});let l=[],sha;
+ if(r.ok){const j=await r.json();sha=j.sha;l=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))||"[]")}
+ else if(r.status==401)throw new Error("o token é inválido ou venceu");
+ else if(r.status!=404)throw new Error("o GitHub respondeu "+r.status);
+ const novas=pend(),del=S.del||[];
+ const f=l.filter(x=>!del.includes(x.q));novas.forEach(x=>{if(!f.some(y=>y.q==x.q))f.push(x)});
+ if(!sha||f.length!=l.length||novas.some(x=>!l.some(y=>y.q==x.q))){let b="";new TextEncoder().encode(JSON.stringify(f,null,1)).forEach(c=>b+=String.fromCharCode(c));
+  const w=await fetch(u,{method:"PUT",headers:H,body:JSON.stringify({message:"Atualiza questões geradas por IA",content:btoa(b),sha})});
+  if(w.status==409&&!de_novo)return gravar(true);
+  if(!w.ok)throw new Error(w.status==404?`o token não tem acesso ao repositório ${rp}, ou o nome está errado`:w.status==403?"o token está sem a permissão Contents: Read and write":"o GitHub respondeu "+w.status)}
+ iaN=f.length;
+ S.ok=[...new Set([...(S.ok||[]),...novas.map(x=>x.q)])];save();return true}
+let fila=Promise.resolve();
+const redesenha=()=>{if(tab=="Questão"&&livre())draw()};
+const sincroniza=()=>{if(!guarda("ghtoken"))return redesenha();enviando=true;redesenha();return fila=fila.then(()=>gravar()).then(()=>{aviso=""}).catch(e=>{aviso=e.message=="Failed to fetch"?"sem conexão com o GitHub":e.message}).then(()=>{enviando=false;redesenha()})};
+// situação da questão de IA em relação ao banco
+function estado(q){if(q.o!="ia"||!q.g)return "";
+ if(q.d)return `<div class="row" style="justify-content:start;margin-top:12px"><button class="go" data-adic>Adicionar questão</button><button data-desc>Descartar questão</button></div>`;
+ const fora=pend().some(x=>"c:"+x.q==q.id),tk=guarda("ghtoken");
+ return `<div style="margin-top:12px"><p role="status">${!fora?"Guardada no banco, em questoes-ia.json.":enviando?"Enviando para o GitHub...":!tk?"Guardada só neste navegador. Conecte o GitHub para gravar no repositório.":"Não foi para o GitHub: "+esc(aviso||"ainda não enviada")+"."}</p><div class="row" style="justify-content:start">${fora&&!enviando?tk?`<button class="go" data-envia>Tentar de novo</button><button data-abrecfg>Ver conexão</button>`:`<button class="go" data-abrecfg>Conectar o GitHub</button>`:""}<button data-desc>Remover do banco</button></div></div>`}
+async function chama(txt){const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":chave()},signal:AbortSignal.timeout(180000),body:JSON.stringify({contents:[{parts:[{text:txt}]}],generationConfig:{responseMimeType:"application/json"}})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||"erro "+r.status);
+ return (j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")}
+const sorte=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.random()*i--|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+const FIG=()=>location.hash=="#figura"?1:.05;
+const comFig=ms=>ms.map(m=>m!="Português"&&m!="Inglês"&&Math.random()<FIG());
+// aceita só SVG bem formado e guarda como imagem (sem executar nada)
+function figura(t){t=String(t||"").trim();if(!t||t.length>3e4)return "";const d=new DOMParser().parseFromString(/xmlns=/.test(t)?t:t.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"'),"image/svg+xml"),r=d.documentElement;
+ if(r.nodeName!="svg"||d.querySelector("parsererror")||!r.getAttribute("viewBox")||r.querySelectorAll("line,path,rect,circle,ellipse,polygon,polyline").length<2)return "";
+ r.querySelectorAll("script,foreignObject,image,a").forEach(e=>e.remove());const [,,w,h]=r.getAttribute("viewBox").split(/[\s,]+/);r.setAttribute("width",w);r.setAttribute("height",h);
+ return "data:image/svg+xml,"+encodeURIComponent(new XMLSerializer().serializeToString(r))}
+function pedido(ms,figs=[]){const nf=figs.map((f,i)=>f?i+1:0).filter(Boolean);const lingua=ms.some(m=>m=="Português"||m=="Inglês"),temas=ms.map(m=>{const t=sorte(SUB[m]||[])[0];return m+(t?", sobre "+t:"")});
+ const ex=sorte(Q.filter(q=>q.o=="ces"&&ms.includes(q.m)&&!q.img)).slice(0,ms.length>1?5:3).map(q=>un(q.q).replace(/^\([^)]*\)\s*/,"")+"\n"+q.a.map((a,i)=>"ABCDE"[i]+") "+un(a)).join("\n")).join("\n\n");
+ const ja=Q.filter(q=>q.o=="ia"&&ms.includes(q.m)).slice(-25).map(q=>"- "+un(q.q).slice(0,160)).join("\n");
+ return `Você elabora questões para a banca Cesgranrio, nos concursos da Petrobras e da Transpetro, cargo de nível superior em Engenharia Mecânica.
+Crie ${ms.length} ${ms.length>1?"questões inéditas, uma para cada item, nesta ordem":"questão inédita"}, o mais parecida possível com uma questão real dessa prova:
+${temas.map((t,i)=>i+1+". "+t).join("\n")}
+Regras:
+- Enunciado em português formal e direto, com contexto curto e comando claro, terminando de modo que a alternativa complete a frase ou responda à pergunta. Nas questões de Inglês, texto, enunciado e alternativas ficam em inglês.
+- Cinco alternativas, só uma correta. As erradas devem vir de erros típicos do candidato (unidade, fator esquecido, conceito trocado). Varie a posição da correta.
+- Se houver cálculo, forneça todos os dados e use números que fechem sem calculadora.
+${nf.length?`- O item ${nf.join(" e o item ")} deve ter figura técnica, e o enunciado deve citá-la ("conforme a figura"). Coloque no campo "svg" um SVG completo e simples, no estilo das provas: viewBox='0 0 400 260', fundo branco, traço preto de 2, textos em Arial de 15 ou mais, sem sobreposição e dentro da área, com cotas e letras iguais às do enunciado. Use aspas simples nos atributos. A figura não pode revelar a resposta.
+- Os demais itens não dependem de figura.`:"- Não dependa de figura."}
+- Sem LaTeX e sem Markdown. Escreva a matemática com símbolos prontos: √, ², ³, ·, π, τ, σ, ρ, ≤. Não use sqrt, ^, * nem nomes de letras gregas por extenso.
+- Resolva passo a passo e confira o resultado e o índice da correta antes de responder.
+- Em \"r\", escreva de 2 a 5 passos curtos. Cada passo é um texto no formato \"Título do passo: conta\", com uma única conta e sem numeração. O último é \"Resposta: valor ou conclusão\".
+- Em \"f\", só as fórmulas usadas, separadas por ponto e vírgula.${lingua?"\n- Nas questões de Português e Inglês, crie um texto base original, de dois a quatro parágrafos, no campo \"t\".":""}
+${ex?"\nQuestões reais, só como referência de estilo (não copie):\n"+ex+"\n":""}${ja?"\nJá existem estas, não repita:\n"+ja+"\n":""}
+Responda só um array JSON, com um objeto por item: [{"n":número do item,${lingua?'"t":"texto base, só em Português e Inglês",':""}${nf.length?'"svg":"<svg ...>...</svg>, só nos itens com figura",':""}"q":"enunciado","a":["5 alternativas, sem a letra"],"c":índice da correta de 0 a 4,"f":"fórmula usada ou vazio","r":["passo 1","passo 2"],"k":"comentário curto com a pegadinha ou dica"}]`}
+// gera, guarda no banco e devolve as questões aproveitadas
+async function criar(ms,rasc,figs=comFig(ms)){const t=await chama(pedido(ms,figs));let l=JSON.parse(t.replace(/^\s*```(json)?|```\s*$/g,""));if(!Array.isArray(l))l=[l];
+ const boas=[];l.forEach((x,i)=>{const k=(+x?.n||i+1)-1,m=ms[k];if(!m||!valida(x)||by("c:"+x.q))return;const im=figs[k]?figura(x.svg):"";if(figs[k]&&!im)return;delete x.n;delete x.svg;delete x.img;if(im)x.img=im;if(rasc)x.d=1;if(Array.isArray(x.r))x.r=x.r.join("\n");Object.assign(x,{c:+x.c,m,o:"ia",g:1});add(x);if(by("c:"+x.q)){S.imp=[...(S.imp||[]),x];boas.push("c:"+x.q)}});
+ save();return boas}
+async function gerar(b){const m=document.getElementById("gm").value,st=document.getElementById("st");guarda("gm",m);b.disabled=true;st.textContent="Gerando...";
+ try{const fg=comFig([m]);let [id]=await criar([m],true,fg);if(!id&&fg[0])[id]=await criar([m],true,[false]);if(!id)throw new Error("resposta incompleta, tente de novo");
+  org="ia";cur={i:id};if(tab=="Questão"){draw();scrollTo(0,0)}
+ }catch(e){b.disabled=false;st.textContent="Não foi possível gerar: "+e.message}}
+// simulado de IA: metade do banco, metade gerada na hora
+let prep=null;
+function comecar(o,ids){sim={o,ids,r:{},ini:Date.now()};clearInterval(timer);timer=setInterval(relogio,1000);draw();scrollTo(0,0)}
+async function montar(n){const banco=sorte(Q.filter(q=>q.o=="ia"&&!q.d)).map(q=>q.id),velhas=banco.slice(0,Math.floor(n/2)),falta=n-velhas.length,prova=Q.filter(q=>q.o=="ces").map(q=>q.m);
+ const p=prep={falta,novas:[],erro:""},most=()=>{if(tab=="Simulado")draw()};draw();
+ if(!chave())p.erro="a chave do Gemini não está configurada neste aparelho";
+ else{// sorteia as matérias na proporção das provas antigas
+  const base=prova.length?prova:Object.keys(COR),ms=[];while(ms.length<falta)ms.push(...sorte(base).slice(0,falta-ms.length));
+  const lotes=[];while(ms.length)lotes.push(ms.splice(0,5));
+  const vez=async()=>{while(lotes.length&&!p.erro){try{p.novas.push(...await criar(lotes.shift()))}catch(e){if(e instanceof SyntaxError)continue;p.erro=e.message}most()}};
+  await Promise.all([vez(),vez()]);sincroniza()}
+ const extra=banco.slice(velhas.length).filter(id=>!p.novas.includes(id)).slice(0,falta-p.novas.length);
+ p.ids=sorte([...velhas,...extra,...p.novas]);p.velhas=velhas.length+extra.length;p.n=n;most()}
+
+function streak(){const s=new Set(S.h.map(x=>x.d));let i=s.has(dia())?0:1,n=0;while(s.has(dia(atras(i++))))n++;return n}
+function festa(){const e=document.createElement("div");e.id="festa";e.setAttribute("role","status");e.innerHTML=`<div class="gota"></div><div class="tanque"><i></i></div><b>${streak()}</b><p>${streak()==1?"dia seguido":"dias seguidos"}. Tanque abastecido!</p><p>Toque para continuar</p>`;e.onclick=()=>e.remove();document.body.append(e);setTimeout(()=>e.remove(),4000)}
+function due(id){const q=by(id);if(q.o!="ces")return true;const h=S.h.filter(x=>x.i==id);let n=0;while(n<h.length&&h[h.length-1-n].ok)n++;if(!n)return true;return (new Date(dia())-new Date(h[h.length-1].d))/864e5>=7*2**(n-1)}
+function reg(i,ok){const primeira=!S.h.some(x=>x.d==dia());S.h.push({d:dia(),i,ok});if(!S.f.includes(i))S.f.push(i);save();if(primeira)festa()}
+let mat=""; // matéria escolhida em Provas Antigas; vazio = aleatória
+function escolha(){const ms={};Q.filter(q=>q.o=="ces").forEach(q=>{ms[q.m]??=0;if(due(q.id))ms[q.m]++});const l=Object.keys(ms).sort((a,b)=>a.localeCompare(b,"pt")),tot=Object.values(ms).reduce((a,b)=>a+b,0);
+ if(!l.length)return "<p>Ainda não há questões de provas antigas no banco.</p>";
+ return `${!cur&&mat&&!ms[mat]?`<p>Você já fez as questões de ${mat} por agora. Elas voltam depois para revisão.</p>`:""}${tot?"":"<p>Nenhuma questão para revisar hoje. Elas voltam depois.</p>"}
+ <button class="go big" style="margin:0" data-rand ${tot?"":"disabled"}>Questão aleatória</button><p class="mut" style="margin:12px 0 32px">Pode vir qualquer matéria, em qualquer ordem.</p>
+ <h2>Escolher a matéria</h2><div class="mats">${l.map(m=>`<button data-mat="${m}" ${cor(m)} ${ms[m]?"":"disabled"}><b>${m}</b><span>${ms[m]?ms[m]+(ms[m]>1?" disponíveis":" disponível"):"em dia"}</span></button>`).join("")}</div>`}
+function nova(){const nota=id=>{const k=S.h.map(x=>x.i).lastIndexOf(id);return k<0?-2e6:S.h[k].ok?k:k-1e6};
+ const l=sorte(Q.filter(q=>q.o==org&&due(q.id)&&(org!="ces"||!mat||q.m==mat)).map(q=>q.id)).sort((a,b)=>nota(a)-nota(b));cur=l.length?{i:l[0]}:null;tab="Questão";draw()}
+const doDia=d=>S.h.filter(x=>x.d==dia(d));
+function painel(){const y=sel.getFullYear(),m=sel.getMonth();
+ const p=Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Date(y,m,i+1)),com=p.filter(d=>doDia(d).length),max=Math.max(5,...p.map(d=>doDia(d).length));
+ const h=com.flatMap(doDia),ok=h.filter(x=>x.ok).length,pc=h.length?Math.round(100*ok/h.length):0;
+ return `<div class="card"><h2>Acertos e erros do mês</h2>${h.length?`<div class="graf"><div class="pizza" role="img" aria-label="${pc}% de acertos" style="background:conic-gradient(var(--ok) ${pc}%,var(--no) 0)"></div><div class="leg"><p><i style="background:var(--ok)"></i><b>${pc}%</b> ${pl(ok,"acerto","acertos")}</p><p><i style="background:var(--no)"></i><b>${100-pc}%</b> ${pl(h.length-ok,"erro","erros")}</p></div></div>`:'<p class="mut">Nenhuma questão neste mês.</p>'}</div>
+ <!--c--><div class="card"><div class="row"><button data-mv="-1" aria-label="Mês anterior">‹</button><b>${sel.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase())}</b><button data-mv="1" aria-label="Próximo mês">›</button></div>
+ <div class="cal">${[..."DSTQQSS"].map(x=>`<span class="mut">${x}</span>`).join("")}${"<span></span>".repeat(p[0].getDay())}${p.map(d=>`<span class="d ${doDia(d).length?"on":""} ${dia(d)==dia()?"hoje":""}">${d.getDate()}</span>`).join("")}</div></div>`}
+// por mês: semanas com "matéria:tema|tema" (conteúdo novo) ou "> tarefa"
+const PLANO=[
+[["Termodinâmica:Propriedades e gases","Mecânica dos fluidos:Hidrostática"],["Termodinâmica:1ª lei","Português:Interpretação"],["Mecânica dos fluidos:Continuidade"]],
+[["Termodinâmica:Entalpia","Mecânica dos fluidos:Bernoulli"],["Termodinâmica:2ª lei","Português:Concordância"],["Termodinâmica:Entropia"]],
+[["Resistência dos materiais:Tensão e deformação","Mecânica dos fluidos:Análise dimensional"],["Resistência dos materiais:Torção","Inglês:Interpretação"],["Resistência dos materiais:Flexão"]],
+[["Mecânica dos fluidos:Escoamento viscoso","Transferência de calor:Condução"],["Mecânica dos fluidos:Perda de carga","Português:Regência e crase"],["Transferência de calor:Convecção"]],
+[["Transferência de calor:Radiação","Português:Pontuação"],["Termodinâmica:Ciclos de potência","Transferência de calor:Trocadores de calor"],["Termodinâmica:Refrigeração"]],
+[["Resistência dos materiais:Flambagem","Elementos de máquinas:Eixos"],["Resistência dos materiais:Critérios de falha","Elementos de máquinas:Fadiga"],["Elementos de máquinas:Parafusos"]],
+[["Elementos de máquinas:Engrenagens","Inglês:Vocabulário técnico"],["Elementos de máquinas:Mancais","Máquinas de fluxo:Bombas"],["Máquinas de fluxo:Cavitação"]],
+[["Máquinas de fluxo:Compressores","Materiais e soldagem:Diagramas de fases"],["Máquinas de fluxo:Turbinas"],["Materiais e soldagem:Tratamentos térmicos","> Segurança do trabalho: ler os pontos principais da NR 6 e da NR 12"]],
+[["Materiais e soldagem:Corrosão","Vibrações:Vibração livre"],["Materiais e soldagem:Processos de soldagem","Vibrações:Amortecimento"],["Vibrações:Vibração forçada"]],
+[["> Revisar Termodinâmica","> Simulado de 60 questões de provas antigas"],["> Revisar Mecânica dos fluidos e Máquinas de fluxo","> Corrigir os erros do simulado"],["> Revisar Resistência dos materiais e Elementos de máquinas","> Simulado de 60 questões com IA"],["> Revisar as 2 matérias em que você mais erra","> Corrigir os erros do simulado"]],
+[["> Revisar Materiais e soldagem","> Simulado de 60 questões de provas antigas"],["> Revisar Transferência de calor e Vibrações","> Corrigir os erros do simulado"],["> Revisar Instrumentação e eletricidade, Dinâmica e Segurança do trabalho","> Simulado de 60 questões com IA"],["> Revisar Português e Inglês","> Corrigir os erros do simulado"]],
+[["> Simulado de 60 questões de provas antigas","> Revisar todas as fórmulas"],["> Revisar as 3 matérias em que você mais erra"],["> Simulado final de 60 questões, com 4 horas marcadas","> Revisar os erros dos simulados anteriores"],["> Corrigir os erros do simulado final","> Revisão leve das fórmulas"]]];
+const SEMANAS=[];for(let d=new Date(2027,0,4);d.getFullYear()==2027;d=new Date(2027,d.getMonth(),d.getDate()+7)){const m=d.getMonth(),n=SEMANAS.filter(w=>w.m==m).length;SEMANAS.push({m,n,d})}
+const semAtual=()=>{const i=SEMANAS.findLastIndex(w=>w.d<=new Date());return Math.max(0,i)};
+// dias da semana: [quando, o que fazer]
+function diasDa(w){const meta=metaDe(SEMANAS.indexOf(w)),itens=PLANO[w.m][w.n],qs=meta+" questões por dia",tema=x=>x.replace(":",": ");
+ if(!itens){if(w.n==3)return [["Segunda a quarta","Refazer as questões que você errou no mês, "+qs],["Quinta e sexta","Treinar as fórmulas do mês na aba Fórmulas"],["Fim de semana",`Simulado de ${[10,20,40][w.m/3|0]} questões com IA e correção dos erros`]];
+  return [["Segunda a sexta","Colocar em dia os temas que ficaram para trás, "+qs],["Fim de semana","Refazer erros antigos e descansar"]]}
+ if(w.m>8){const s=itens.find(x=>x.includes("imulado")&&!x.includes("Corrigir")),o=itens.filter(x=>x!=s).map(x=>x.slice(2));
+  return [["Segunda a quinta",(o[0]||"Revisar os erros")+", "+qs],["Sexta",o[1]||"Treinar fórmulas na aba Fórmulas"],["Fim de semana",s?s.slice(2):"Refazer as questões erradas da semana"]]}
+ const t=itens.filter(x=>x[0]!=">").map(tema),e=itens.filter(x=>x[0]==">").map(x=>x.slice(2));
+ return [["Segunda e terça",`${t[0]}. Videoaula e ${qs}`],["Quarta e quinta",t[1]?`${t[1]}. Videoaula e ${qs}`:e[0]?`${e[0]}, e ${qs}`:`Mais exercícios de ${t[0]}, ${qs}`],["Sexta",`Treinar fórmulas e refazer os erros da semana`],["Fim de semana",`${meta+1} questões de provas antigas, misturando matérias`]]}
+const metaDe=i=>2+Math.floor(i/8);
+const tempoDe=m=>`cerca de ${m*10} a ${m*10+10} min`;
+const nomeMes=i=>new Date(2027,i,1).toLocaleDateString("pt-BR",{month:"long"}).replace(/^./,c=>c.toUpperCase());
+const F={
+"Termodinâmica":[["Q − W = ΔU","Q=calor recebido;W=trabalho realizado;ΔU=variação da energia interna"],["η = 1 − Tf/Tq","η=rendimento de Carnot;Tf=temperatura da fonte fria (K);Tq=temperatura da fonte quente (K)"],["P·V = n·R·T","P=pressão absoluta;V=volume;n=número de mols;R=constante dos gases;T=temperatura absoluta"],["H = U + P·V","H=entalpia;U=energia interna;P=pressão;V=volume"]],
+"Mecânica dos fluidos":[["p = ρ·g·h","p=pressão manométrica;ρ=massa específica;g=gravidade;h=profundidade"],["Re = ρ·V·D/μ","Re=número de Reynolds;ρ=massa específica;V=velocidade média;D=diâmetro;μ=viscosidade dinâmica"],["hf = f·(L/D)·V²/(2g)","hf=perda de carga;f=fator de atrito;L=comprimento;D=diâmetro;V=velocidade;g=gravidade"],["E = ρ·g·V","E=empuxo;ρ=massa específica do fluido;g=gravidade;V=volume deslocado"]],
+"Transferência de calor":[["q = k·A·ΔT/L","q=taxa de calor;k=condutividade térmica;A=área;ΔT=diferença de temperatura;L=espessura"],["q = h·A·(Ts − T∞)","q=taxa de calor;h=coeficiente de convecção;A=área;Ts=temperatura da superfície;T∞=temperatura do fluido"],["q = ε·σ·A·(Ts⁴ − Tviz⁴)","q=taxa líquida;ε=emissividade;σ=constante de Stefan-Boltzmann;A=área;Ts=temperatura da superfície;Tviz=temperatura da vizinhança"]],
+"Resistência dos materiais":[["σ = F/A","σ=tensão normal;F=força axial;A=área"],["δ = P·L/(A·E)","δ=alongamento;P=carga axial;L=comprimento;A=área;E=módulo de elasticidade"],["σ = M·y/I","σ=tensão de flexão;M=momento fletor;y=distância à linha neutra;I=momento de inércia"],["τ = T·r/J","τ=tensão de cisalhamento;T=torque;r=raio;J=momento polar de inércia"]],
+"Elementos de máquinas":[["P = T·ω","P=potência;T=torque;ω=velocidade angular"],["i = Z₂/Z₁","i=relação de transmissão;Z₂=dentes da coroa;Z₁=dentes do pinhão"]],
+"Vibrações":[["ωn = √(k/m)","ωn=frequência natural;k=rigidez;m=massa"],["ζ = c/(2·√(k·m))","ζ=fator de amortecimento;c=coeficiente de amortecimento;k=rigidez;m=massa"]]};
+let fm,fx,ver=false;
+const VID={"Termodinâmica: Propriedades e gases": ["yTY5tzzAZy4|Exercício 3.10 do Moran e Shapiro"], "Termodinâmica: 1ª lei": ["kvU0aBo495Y|1ª lei para volume de controle, exercício", "IpGYtSU1nGE|1ª lei, exercícios resolvidos", "aT1F2IAHUd8|Resolução Cesgranrio 2018: elétrica e termologia|1"], "Termodinâmica: Entalpia": ["ZaTWm3SWye0|Entalpia: 1ª lei à pressão constante"], "Termodinâmica: 2ª lei": ["pn1UH_OuenU|2ª lei, exercício resolvido", "8bKMNQcPyIk|2ª lei, questão resolvida"], "Termodinâmica: Entropia": ["8GeQQyA9GaY|Prova Petrobras 2018 Mecânica (prova inteira)|1"], "Termodinâmica: Ciclos de potência": ["6_Tult3Y_8Y|Ciclo Rankine, exercício resolvido"], "Termodinâmica: Refrigeração": ["YRzSp7Qrl3U|Ciclo de refrigeração, exercício", "MRjHCExxPy0|Coeficiente de desempenho"], "Mecânica dos fluidos: Hidrostática": ["812CNLuCDWU|Petrobras 2022, questão 58: pressão hidrostática|1"], "Mecânica dos fluidos: Continuidade": ["3SWjUqGbHH8|Equação da continuidade: teoria e exercícios", "C-mEB5Fdzm4|Exercícios de continuidade"], "Mecânica dos fluidos: Análise dimensional": ["EBfFVCSDpQA|Teorema Pi de Buckingham"], "Mecânica dos fluidos: Escoamento viscoso": ["oQ7LI3KotT0|Petrobras 2022, questão 57: viscosidade|1", "aqwy5Npae2g|Reynolds: laminar e turbulento"], "Transferência de calor: Condução": ["D-IlQ9pEo_s|Resistência térmica em parede plana", "I0cGe42YcQI|Paredes em série"], "Transferência de calor: Convecção": ["c75skrZn-yU|Convecção em placa plana, exercício"], "Transferência de calor: Trocadores de calor": ["JKEx1gArXpo|Petrobras 2014, questão 64: trocador de calor|1"], "Resistência dos materiais: Tensão e deformação": ["zpH4W2xeejM|Petrobras 2025: resistência dos materiais|1", "Oz-SINpts74|Exercício de alongamento"], "Resistência dos materiais: Torção": ["iuPe-v47apg|Torção em eixos circulares", "q0DH0Pcixxg|Dimensionamento de eixo à torção"], "Resistência dos materiais: Flexão": ["mPPlROd_xtk|Diagramas de cortante e momento fletor", "L53omDc39Bg|Tensões normais na flexão"], "Resistência dos materiais: Flambagem": ["CZPyrotmUPs|Carga crítica de Euler (Hibbeler 13.3)"], "Resistência dos materiais: Critérios de falha": ["InCpvin_6no|Tresca, von Mises, Rankine e Mohr"], "Elementos de máquinas: Eixos": ["ijC3DmAIPrg|Petrobras 2014: elementos de máquinas|1", "aVQgpUVdAL8|Dimensionamento de eixo"], "Elementos de máquinas: Engrenagens": ["LZjEIIlTGZw|Dimensionamento de engrenagens"], "Elementos de máquinas: Mancais": ["HUnoxLALoJY|Mancais de rolamento", "DsozRgS0hh8|Mancal de deslizamento, exemplo"], "Elementos de máquinas: Parafusos": ["c1UCF2d4DuU|Transpetro, manutenção mecânica: elementos de máquinas|1", "luHRbPgqxB8|Telecurso: parafusos"], "Elementos de máquinas: Fadiga": ["FBYMz1taivo|Aula de fadiga"], "Materiais e soldagem: Diagramas de fases": ["TZjLcZg341k|Diagrama ferro-carbono"], "Materiais e soldagem: Tratamentos térmicos": ["7MEOgL-b6Ns|Normalização, têmpera e revenimento"], "Materiais e soldagem: Processos de soldagem": ["cfjIRJsmd14|Processos de soldagem: o básico"], "Vibrações: Vibração livre": ["7HDSvLRU0kQ|Frequência natural sem amortecimento", "2_ruXzaOq_k|Exercício de vibração livre"], "Vibrações: Amortecimento": ["aJnMNbEmTQs|Vibração com amortecimento viscoso", "r6nXiZkXaDo|Exercício de sistema amortecido"], "Vibrações: Vibração forçada": ["qDqpvcLLd8Y|Vibração forçada harmônica", "5tNqIKCa2RE|Fator de ampliação e ressonância"], "Máquinas de fluxo: Bombas": ["BaswHTvRaNQ|Prova Petrobras: bomba centrífuga|1", "OTlwZSAdqOE|Prova Petrobras: bombas, exercício 4|1"], "Máquinas de fluxo: Cavitação": ["ko9qDMAR-88|Cavitação e NPSH, exercício", "cxncLeHSuLE|Como calcular o NPSH"], "Português: Interpretação": ["gpX1iFArbqU|Interpretação de texto Cesgranrio|1", "_bU4empMZic|Petrobras 2026: interpretação de textos|1"], "Português: Concordância": ["W74A4nmkEac|Concordância nominal Cesgranrio|1"], "Português: Regência e crase": ["3hszhndqxBM|Crase: questões Cesgranrio|1", "KN3D3pcC96o|Emprego da crase, Cesgranrio|1"], "Português: Pontuação": ["xhprVoNxKDA|Aulão de exercícios Cesgranrio (geral)|1"], "Inglês: Interpretação": ["tjSRAUbCpb4|Aulão de exercícios Cesgranrio|1", "4YxL-tdVI60|Correção da prova Petrobras 2023|1"], "Inglês: Vocabulário técnico": ["4ErusGCMclc|Inglês para Cesgranrio, do zero|1"]};
+function videos(k){const l=(VID[k]||[]).map(v=>{const [id,t,c]=v.split("|");return `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${t}</a>${c?' <span class="selo">Cesgranrio/Petrobras</span>':""}</li>`}).join("");return l?`<ul class="vids">${l}</ul>`:'<p class="mut vids">Sem vídeo selecionado. Use "Buscar mais".</p>'}
+function sorteia(){const l=F[fm].filter(f=>f!==fx);fx=l[Math.random()*l.length|0];ver=false;S.fv=[...new Set([...(S.fv||[]),fx[0]])];save();draw()}
+const SUB={
+"Termodinâmica":["Propriedades e gases","1ª lei","Entalpia","2ª lei","Entropia","Ciclos de potência","Refrigeração"],
+"Mecânica dos fluidos":["Hidrostática","Continuidade","Bernoulli","Análise dimensional","Escoamento viscoso","Perda de carga"],
+"Transferência de calor":["Condução","Convecção","Radiação","Trocadores de calor"],
+"Resistência dos materiais":["Tensão e deformação","Torção","Flexão","Flambagem","Critérios de falha"],
+"Elementos de máquinas":["Eixos","Engrenagens","Mancais","Parafusos","Fadiga"],
+"Materiais e soldagem":["Diagramas de fases","Tratamentos térmicos","Corrosão","Processos de soldagem"],
+"Vibrações":["Vibração livre","Amortecimento","Vibração forçada"],
+"Máquinas de fluxo":["Bombas","Cavitação","Compressores","Turbinas"],
+"Português":["Interpretação","Concordância","Regência e crase","Pontuação"],
+"Inglês":["Interpretação","Vocabulário técnico"]};
+// manômetro da meta diária
+function medidor(v,max){const p=Math.min(1,v/max),a=Math.PI*(1-p),x=(r,t)=>(60+r*Math.cos(t)).toFixed(1),y=(r,t)=>(62-r*Math.sin(t)).toFixed(1);
+ const marcas=Array.from({length:max+1},(_,i)=>{const t=Math.PI*(1-i/max);return `<line x1="${x(38,t)}" y1="${y(38,t)}" x2="${x(44,t)}" y2="${y(44,t)}" stroke="var(--mut)" stroke-width="1.5"/>`}).join("");
+ return `<svg viewBox="0 0 120 84" role="img" aria-label="${v} de ${max} questões hoje"><path d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="var(--line)" stroke-width="9"/>${p?`<path d="M10 62A50 50 0 0 1 ${x(50,a)} ${y(50,a)}" fill="none" stroke="var(--sun)" stroke-width="9"/>`:""}${marcas}<line x1="60" y1="62" x2="${x(35,a)}" y2="${y(35,a)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="5" fill="var(--ink)"/><text x="60" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${v} de ${max}</text></svg>`}
+const V={
+"Início"(){const ok=S.h.filter(x=>x.ok).length,hoje=S.h.filter(x=>x.d==dia()).length,sa=semAtual(),meta=metaDe(sa),prox=SEMANAS.find((_,i)=>i>sa&&metaDe(i)>meta),[graf,cal]=painel().split("<!--c-->");
+ return cal+`<div class="card medidor">${medidor(hoje,meta)}<div><h2>🔥 ${pl(streak(),"dia seguido","dias seguidos")}</h2><p>${hoje>=meta?"Meta de hoje cumprida.":(meta-hoje==1?"Falta 1":"Faltam "+(meta-hoje))+" para a meta de hoje."}</p>${prox?`<p class="mut" style="font-size:.95rem">Sobe para ${meta+1} por dia em ${prox.d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}.</p>`:""}</div></div>
+ <div class="card stats"><div><b>${S.h.length}</b>feitas</div><div><b style="color:#5fdc9f">${ok}</b>acertos</div><div><b style="color:#ff9a8d">${S.h.length-ok}</b>erros</div><div><b>${S.h.length?Math.round(100*ok/S.h.length):0}%</b>taxa</div></div>`+evolucao()+graf+materias(true)+materias(false)+`<button class="go big" data-go>Fazer questão</button>`},
+"Cronograma"(){const at=semAtual(),antes=SEMANAS[0].d>new Date(),dm=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+ return `<p>Plano de 2027, semana por semana. Marcar um tema aqui também marca na aba Conteúdo.</p>`+PLANO.map((_,m)=>`<details class="card mes" ${m==SEMANAS[at].m?"open":""}><summary>${nomeMes(m)}</summary><p class="mut">${(()=>{const l=[...new Set(SEMANAS.flatMap((w,i)=>w.m==m?[metaDe(i)]:[]))];return `Meta de ${l.join(" e depois ")} questões por dia, ${tempoDe(l.at(-1))}.`})()}</p>${SEMANAS.map((w,i)=>{if(w.m!=m)return "";
+ const it=PLANO[m][w.n],fim=new Date(2027,m,w.d.getDate()+6),temas=(it||[]).filter(x=>x[0]!=">");
+ return `<details class="sem ${i==at?"agora":""}" ${i==at?"open":""}><summary>Semana ${w.n+1} <span class="mut">${dm(w.d)} a ${dm(fim)}${i==at?antes?", começa segunda":", esta semana":""}${it?m>8?", revisão":"":w.n==3?", revisão do mês":", semana para recuperar"}</span></summary>
+ ${temas.map(g=>{const [mt,t]=g.split(":"),k=mt+": "+t;return `<p class="alvo" ${cor(mt)}><label><input type="checkbox" data-t="${k}" ${(S.sub||[]).includes(k)?"checked":""}><span><b class="tag">${mt}</b><br>${t}</span></label></p>`}).join("")}
+ <dl>${diasDa(w).map(([q,f])=>`<div><dt>${q}</dt><dd>${f}.</dd></div>`).join("")}</dl></details>`}).join("")}</details>`).join("")},
+"Questão"(){const abas=`<div class="row abas">${[["ces","Provas Antigas"],["ia","Gerar por IA"]].map(([k,n])=>`<button data-org="${k}" aria-pressed="${k==org}">${n}</button>`).join("")}</div>`;
+ const imp=org=="ces"?`<p class="mut" id="banco">${banco.erro?`<span style="color:var(--no)">Não consegui ler o banco. ${esc(banco.erro)}</span>`:banco.n==null?"Lendo o banco...":`${banco.ces} questões de provas antigas no banco${banco.n>banco.ces?` (${banco.n} no questoes.json)`:""}.${banco.ruins?` <span style="color:var(--no)">${banco.ruins} ignoradas por formato incorreto.</span>`:""}`}</p>`:"";
+ const campo=(id,n,v)=>`<p><label>${n}<input type="text" id="${id}" value="${esc(v)}" autocomplete="off" ${id=="crepo"?"":'style="-webkit-text-security:disc"'}></label></p>`;
+ const ger=org!="ia"?"":config||!chave()?`<div class="card"><h2>Conectar o GitHub</h2><p>Para gravar no repositório, o site precisa de um token seu. É só uma vez por aparelho.</p><ol class="passos"><li><a href="https://github.com/settings/personal-access-tokens/new?name=Estudo+para+Concurso&contents=write" target="_blank" rel="noopener" style="color:var(--azul)">Abra a página de token do GitHub</a>.</li><li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha o repositório do site.</li><li>Em <b>Permissions</b>, deixe <b>Contents</b> como <b>Read and write</b>.</li><li>Gere, copie o token e cole aqui.</li></ol>${aviso?`<p style="color:var(--no)">Último erro: ${esc(aviso)}.</p>`:""}${campo("ctk","Token do GitHub",guarda("ghtoken"))}${campo("crepo","Repositório (usuário/nome)",repo())}${campo("ckey","Chave do Gemini",chave())}<p class="mut">O token e a chave ficam só neste navegador.</p><div class="row"><button class="go" data-cfg>Salvar e conectar</button>${chave()?"<button data-fechacfg>Voltar</button>":""}</div></div>`
+ :`<div class="card"><h2>Gerar questão nova</h2><div class="row"><select id="gm" aria-label="Matéria">${Object.keys(COR).map(m=>`<option ${m==guarda("gm")?"selected":""}>${m}</option>`).join("")}</select><button class="go" data-gerar>Gerar questão</button></div><p id="st" class="mut" role="status"></p><p class="mut">${iaN==null?"":`Banco de IA: ${iaN} questões no questoes-ia.json.`}${pend().length?` ${pend().length} ainda só neste navegador.`:""} ${guarda("ghtoken")?aviso?`<span style="color:var(--no)">Erro no GitHub: ${esc(aviso)}.</span>`:"GitHub conectado.":"GitHub não conectado."}</p><button data-abrecfg>${guarda("ghtoken")?"Ver conexão":"Conectar o GitHub"}</button></div>`;
+ if(org=="ces"&&(!cur||by(cur.i).o!=org))return abas+escolha()+imp;
+ if(!cur||by(cur.i).o!=org)return abas+(Q.some(q=>q.o==org&&due(q.id))?`<button class="go big" data-go>Fazer questão</button>`:Q.some(q=>q.o==org)?`<p>Nenhuma questão para revisar hoje. Elas voltam depois.</p>`:`<p>Ainda não há questões de provas antigas no banco.</p>`)+imp+ger;
+ const q=by(cur.i),r=cur.r!=null;
+ if(foco()){const [,org_,txt]=q.q.match(/^\(([^)]*)\)\s*([\s\S]*)$/)||[,"",q.q];
+  return `<div class="topo" ${cor(q.m)}><button data-volta aria-label="Voltar para Provas Antigas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div><span class="tag">${q.m}</span>${org_?`<br><span class="mut">${org_.replace(/, Q(\d+)$/,", questão $1")}</span>`:""}</div></div>
+  <div class="so">${texto(q)}<p class="enun">${mx(txt)}</p>${fig(q)}<div class="alts">${q.a.map((a,j)=>`<button class="alt ${r&&j==q.c?"ok":r&&j==cur.r?"no":""}" data-r="${j}">${"ABCDE"[j]}) ${mx(a)}</button>`).join("")}</div>
+  ${r?`<div class="res"><h2 style="color:var(--${cur.r==q.c?"ok":"no"})">${cur.r==q.c?"Acertou.":"Errou. Correta: "+"ABCDE"[q.c]}</h2>${explica(q)}</div>`:""}</div>
+  <div class="pe"><button class="go" data-go ${r?"":"disabled"}>Continuar</button></div>`}
+ return abas+`<div class="card mat" ${cor(q.m)}><p><span class="tag">${q.m}</span>, ${q.o=="ia"?"gerada por IA":"Cesgranrio"}</p>${texto(q)}<p>${mx(q.q)}</p>${fig(q)}${q.a.map((a,j)=>`<button class="alt ${r&&j==q.c?"ok":r&&j==cur.r?"no":""}" data-r="${j}">${"ABCDE"[j]}) ${mx(a)}</button>`).join("")}
+ ${r?`<div class="res"><h2 style="color:var(--${cur.r==q.c?"ok":"no"})">${cur.r==q.c?"Acertou.":"Errou. Correta: "+"ABCDE"[q.c]}</h2>${explica(q)}</div><button class="go" data-go>Próxima questão</button>`:""}${estado(q)}</div>`+imp+ger},
+"Fórmulas"(){const vistas=Object.entries(F).map(([m,l])=>[m,l.filter(f=>(S.fv||[]).includes(f[0]))]).filter(x=>x[1].length);
+ const abas=`<div class="mats fx">${Object.keys(F).map(m=>`<button data-fm="${m}" aria-pressed="${m==fm}" ${cor(m)}><b>${m}</b></button>`).join("")}</div>`;
+ const t=fx?fx[1].split(";").map(x=>x.split("=")):[];
+ return abas+(fx?`<div class="card mat" ${cor(fm)}><p class="formulao">${fx[0]}</p><p>O que é cada termo?</p>${t.map(([v,n],i)=>`<div class="termo"><label for="t${i}">${v}</label><input type="text" id="t${i}" autocomplete="off">${ver?`<span>${n}</span>`:""}</div>`).join("")}<div class="row"><button class="go" data-ver>Conferir</button><button data-outra>Outra fórmula</button></div></div>`:`<p>Escolha uma matéria para sortear uma fórmula.</p>`)
+ +(vistas.length?`<details><summary>Fórmulas já vistas</summary>`+vistas.map(([m,l])=>`<div class="card mat" ${cor(m)}><h2>${m}</h2>${l.map(f=>`<p>${f[0]}</p>`).join("")}</div>`).join("")+`</details>`:"")},
+"Conteúdo"(){const tot=Object.values(SUB).flat().length;
+ return `<p>Marque o que já estudou. Você está em ${(S.sub||[]).length} de ${tot} temas.</p><progress max="${tot}" value="${(S.sub||[]).length}"></progress>`+Object.entries(SUB).map(([m,l])=>`<div class="card mat" ${cor(m)}><div class="linha"><h2>${m}</h2><span class="mut">${l.filter(t=>(S.sub||[]).includes(m+": "+t)).length} de ${l.length}</span></div>${l.map(t=>{const k=m+": "+t;return `<div class="tema"><p class="row"><label><input type="checkbox" data-t="${k}" ${(S.sub||[]).includes(k)?"checked":""}> ${t}</label><a class="b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+" "+m+" Cesgranrio questões resolvidas")}">Buscar mais</a></p>${videos(k)}</div>`}).join("")}</div>`).join("")},
+"Simulado"(){const o=sim&&!sim.fim?sim.o:so;
+ return `<div class="row abas">${[["ces","Cesgranrio"],["ia","IA (estilo Cesgranrio)"]].map(([k,n])=>`<button data-so="${k}" aria-pressed="${k==o}">${n}</button>`).join("")}</div>`+sm(o)}};
+// correção do simulado entregue
+function correcao(){const l=sim.res.map(x=>({...x,q:by(x.id)})).filter(x=>x.q).map(x=>({...x,est:x.r==null?"branco":x.r==x.q.c?"ok":"erro"}));
+ const conta=e=>l.filter(x=>x.est==e).length,tot=l.length,pc=tot?Math.round(100*conta("ok")/tot):0,mt={};
+ l.forEach(x=>{const m=mt[x.q.m]??={ok:0,t:0};m.t++;if(x.est=="ok")m.ok++});
+ const um=x=>{const q=x.q;return `<details class="card mat" ${cor(q.m)}><summary>${x.n}. <span class="tag">${q.m}</span> <span class="mut">${x.est=="branco"?"em branco":"marcou "+"ABCDE"[x.r]}, correta ${"ABCDE"[q.c]}</span></summary>${texto(q)}<p>${mx(q.q)}</p>${fig(q)}${q.a.map((a,j)=>`<p class="alt b ${j==q.c?"ok":j==x.r?"no":""}">${"ABCDE"[j]}) ${mx(a)}</p>`).join("")}<div class="res">${explica(q)}</div></details>`};
+ const rever=l.filter(x=>x.est!="ok"),certas=l.filter(x=>x.est=="ok"),min=Math.round(sim.seg/60);
+ return `<div class="card"><h2>Resultado: ${conta("ok")} de ${tot} (${pc}%)</h2><p><span style="color:var(--ok)">${conta("ok")} acertos</span>, <span style="color:var(--no)">${conta("erro")} erros</span> e ${conta("branco")} em branco. Tempo: ${min<1?"menos de 1 min":min<60?min+" min":(min/60|0)+" h "+min%60+" min"}.</p><button data-zera>Fazer outro</button></div>
+ <div class="card"><h2>Desempenho por matéria</h2>${Object.entries(mt).sort((a,b)=>a[1].ok/a[1].t-b[1].ok/b[1].t||b[1].t-a[1].t).map(([m,v])=>`<p class="linha" ${cor(m)}><span class="tag">${m}</span><span class="mut">${v.ok} de ${v.t}</span></p><div class="bar"><i style="width:${100*v.ok/v.t}%"></i><u style="width:${100-100*v.ok/v.t}%"></u></div>`).join("")}</div>
+ ${rever.length?`<h2>O que revisar</h2><p class="mut">Toque na questão para ver a resolução.</p>${rever.map(um).join("")}`:`<p>Você acertou todas.</p>`}
+ ${certas.length?`<details><summary>Ver as ${certas.length} que você acertou</summary>${certas.map(um).join("")}</details>`:""}`}
+function sm(o){const n=Q.filter(q=>q.o==o&&!q.d).length;
+ if(o=="ia"&&prep&&(!sim||sim.fim))return prep.ids?`<div class="card"><h2>Simulado pronto: ${prep.ids.length} questões</h2><p>${prep.velhas} do banco e ${prep.novas.length} novas, geradas agora e já guardadas no banco.</p>${prep.erro?`<p style="color:var(--no)">A geração parou: ${esc(prep.erro)}.</p>`:""}${prep.ids.length<prep.n?`<p>Você pediu ${prep.n}, mas ainda não há questões suficientes.</p>`:""}<div class="row">${prep.ids.length?`<button class="go" data-vai>Começar simulado</button>`:""}<button data-canc>Cancelar</button></div></div>`
+  :`<div class="card"><h2>Montando o simulado...</h2><p role="status">${prep.novas.length} de ${prep.falta} questões novas geradas. Pode levar alguns minutos, deixe o site aberto.</p><progress max="${prep.falta}" value="${prep.novas.length}" style="width:100%"></progress></div>`;
+ if(o=="ia"&&(!sim||sim.o!=o))return `<div class="card"><h2>Simulado com questões de IA</h2><p>Metade sai do banco (${n} guardadas) e metade é gerada na hora. As novas ficam guardadas para os próximos. Tempo máximo de 4 horas.</p><div class="row"><label>Questões: <select id="simn">${[10,20,40,60].map(v=>`<option ${v==(guarda("simn")||20)?"selected":""}>${v}</option>`).join("")}</select></label><button class="go" data-montar>Montar simulado</button></div></div>`;
+ if(!sim||sim.o!=o)return `<div class="card"><h2>Simulado ${o=="ces"?"Cesgranrio":"com questões de IA"}</h2><p>Até 60 questões sorteadas, em no máximo 4 horas. Há ${n} no banco.</p>${n?`<button class="go" data-ini="${o}">Começar simulado</button>`:"<p>Adicione questões para começar.</p>"}</div>`;
+ const l=sim.ids.map(by).filter(Boolean);
+ if(sim.fim)return correcao();
+ return `<h2 id="rel"></h2>`+l.map((q,i)=>`<div class="card">${texto(q)}<p>${i+1}. ${mx(q.q)}</p>${fig(q)}${q.a.map((a,j)=>`<button class="alt ${sim.r[i]==j?"sel":""}" data-s="${i},${j}">${"ABCDE"[j]}) ${mx(a)}</button>`).join("")}</div>`).join("")+`<button class="go big" data-fim>Entregar simulado</button>`}
+function relogio(){const e=document.getElementById("rel");if(!sim||sim.fim)return;const s=Math.min(14400,Math.floor((Date.now()-sim.ini)/1000));if(s>=14400)return entregar();
+ if(e)e.textContent="⏱ "+[s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,"0")).join(":")+" de 04:00:00"}
+function entregar(){clearInterval(timer);sim.fim=1;sim.ac=0;sim.seg=Math.min(14400,Math.round((Date.now()-sim.ini)/1000));sim.res=sim.ids.map(by).filter(Boolean).map((q,i)=>({id:q.id,n:i+1,r:sim.r[i]}));sim.ids.map(by).filter(Boolean).forEach((q,i)=>{if(sim.r[i]!=null){const ok=sim.r[i]==q.c;sim.ac+=ok;reg(q.id,ok)}});draw();scrollTo(0,0)}
+const foco=()=>tab=="Questão"&&org=="ces"&&!!cur&&by(cur.i)?.o=="ces";
+// a setinha e o botão voltar do celular fazem a mesma coisa
+addEventListener("popstate",()=>{if(foco()){cur=null;draw();scrollTo(0,0)}});
+function draw(){const fo=foco();document.body.classList.toggle("foco",fo);if(fo&&!history.state?.foco)history.pushState({foco:1},"");N.innerHTML=Object.keys(V).map(k=>`<button data-tab="${k}" ${k==tab?"aria-current=page":""}>${k}</button>`).join("");M.innerHTML=V[tab]();const at=N.querySelector&&N.querySelector("[aria-current]");if(at)N.scrollLeft=at.offsetLeft-N.offsetLeft-40;bordas();relogio()}
+const bordas=()=>{N.classList?.toggle("dir",N.scrollLeft+N.clientWidth<N.scrollWidth-2);N.classList?.toggle("esq",N.scrollLeft>2)};
+N.addEventListener("scroll",bordas,{passive:true});addEventListener("resize",bordas);
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;draw()}
+ else if("go" in d){if(tab=="Início")mat="";nova();scrollTo(0,0)}
+ else if("rand" in d){mat="";nova();scrollTo(0,0)}
+ else if("mat" in d){mat=d.mat;nova();scrollTo(0,0)}
+ else if("volta" in d){if(history.state?.foco)history.back();else{cur=null;draw()}}
+ else if("gerar" in d)gerar(b);
+ else if("cfg" in d){const v=i=>document.getElementById(i).value.trim();guarda("key-g",v("ckey"));guarda("ghtoken",v("ctk"));guarda("repo",v("crepo"));config=false;if(location.hash=="#config")history.replaceState(null,"",location.pathname);draw();if(guarda("ghtoken"))sincroniza()}
+ else if("adic" in d){const x=S.imp.find(x=>"c:"+x.q==cur.i);delete x.d;by(cur.i).d=0;save();draw();sincroniza()}
+ else if("envia" in d)sincroniza();
+ else if("abrecfg" in d){config=true;tab="Questão";org="ia";cur=null;draw();scrollTo(0,0)}
+ else if("fechacfg" in d){config=false;draw()}
+ else if("desc" in d){const id=cur.i,rasc=by(id).d;Q.splice(Q.findIndex(q=>q.id==id),1);S.imp=(S.imp||[]).filter(x=>"c:"+x.q!=id);S.f=S.f.filter(x=>x!=id);if(!rasc)S.del=[...(S.del||[]),id.slice(2)];save();cur=null;draw();if(!rasc)sincroniza()}
+ else if(d.so){if(sim&&!sim.fim&&d.so!=sim.o)alert("Entregue o simulado em andamento primeiro.");else{so=d.so;draw()}}
+ else if(d.org){org=d.org;draw()}
+ else if(d.per){per=d.per;draw()}
+ else if(d.day){sel=new Date(d.day+"T12:00");draw()}
+ else if(d.mv){sel=new Date(sel.getFullYear(),sel.getMonth()+ +d.mv,1);draw()}
+ else if(d.fm){fm=d.fm;fx=null;sorteia()}
+ else if("outra" in d)sorteia();
+ else if("ver" in d){const v=[...M.querySelectorAll("input[type=text]")].map(x=>x.value);ver=true;draw();v.forEach((x,i)=>document.getElementById("t"+i).value=x)}
+ else if(d.r&&cur.r==null){cur.r=+d.r;reg(cur.i,cur.r==by(cur.i).c);draw()}
+ else if("ini" in d)comecar(d.ini,sorte(Q.filter(q=>q.o==d.ini).map(q=>q.id)).slice(0,60));
+ else if("montar" in d){const n=+document.getElementById("simn").value;guarda("simn",n);montar(n)}
+ else if("vai" in d){const l=prep.ids.filter(by);prep=null;comecar("ia",l)}
+ else if("canc" in d){prep=null;draw()}
+ else if(d.s){const[i,j]=d.s.split(",");sim.r[i]=+j;b.parentNode.querySelectorAll(".alt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
+ else if("fim" in d)entregar();
+ else if("zera" in d){sim=null;draw()}});
+document.addEventListener("change",async e=>{
+ const k=e.target.dataset.t;if(k==null)return;S.sub=e.target.checked?[...(S.sub||[]),k]:S.sub.filter(x=>x!=k);save();if(tab!="Cronograma")draw()});
+if(!S.sub){S.sub=(S.t||[]).flatMap(i=>(SUB[TEMAS[i]]||[]).map(t=>TEMAS[i]+": "+t))}
+draw();
+if(config){tab="Questão";draw()}
+const livre=()=>(!sim||sim.fim)&&!config&&!document.querySelector("input:focus,select:focus")&&document.getElementById("st")?.textContent!="Gerando...";
+// lê o questoes.json do diretório: inclui as novas, atualiza as alteradas e tira as removidas
+async function lerBanco(){if(sim&&!sim.fim)return;
+ try{const r=await fetch("questoes.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status==404?"O questoes.json não está na mesma pasta do index.html.":"O site respondeu "+r.status+".");
+  const t=await r.text();if(t==lido||(sim&&!sim.fim))return;
+  let l;try{l=JSON.parse(t)}catch(e){throw new Error("O questoes.json tem um erro de formato: "+e.message)}
+  if(!Array.isArray(l))throw new Error("O questoes.json precisa começar com [ e terminar com ].");
+  const bom=l.filter(x=>x&&x.q&&x.m&&Array.isArray(x.a)&&x.a[x.c]!=null),ids=new Set(bom.map(x=>"c:"+x.q));
+  for(let i=Q.length;i--;)if(Q[i].src||ids.has(Q[i].id))Q.splice(i,1);
+  bom.forEach(x=>{add(x);const q=by("c:"+x.q);if(q)q.src=1});
+  const arq=Q.filter(q=>q.src);
+  banco={n:arq.length,ces:arq.filter(q=>q.o=="ces").length,ruins:l.length-bom.length};lido=t;
+  if(cur&&!by(cur.i))cur=null
+ }catch(e){if(banco.n!=null&&e instanceof TypeError)return;banco={erro:e instanceof TypeError?"Sem conexão com o site.":e.message};lido=""}
+ if(livre())draw()}
+const lerIA=()=>fetch("questoes-ia.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(l=>{const n=Q.length;iaN=l.length;l.forEach(add);if((Q.length>n||tab=="Questão")&&livre())draw()}).catch(e=>console.warn("questoes-ia.json não carregado",e));
+lerBanco().then(lerIA).then(()=>{if(pend().length)sincroniza()});
+setInterval(()=>{if(!document.hidden)lerBanco()},3e5);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)lerBanco()});
+</script>
+</body>
+</html>
