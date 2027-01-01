@@ -1,0 +1,169 @@
+[
+ {
+  "q": "Considere uma turbina a gás estacionária que opera segundo um ciclo Brayton ideal de ar-padrão. O ar entra no compressor a 300 K e é comprimido até atingir a temperatura de 600 K. Em seguida, o ar entra na câmara de combustão, onde recebe calor até atingir a temperatura máxima de 1.500 K na entrada da turbina. Sabendo-se que o calor específico a pressão constante do ar é c_p = 1,0 kJ/(kg·K) e constante em todo o ciclo, e que a vazão mássica de ar é de 4,0 kg/s, a potência líquida desenvolvida por essa turbina a gás, em kW, é igual a:",
+  "a": [
+   "900",
+   "1.200",
+   "1.800",
+   "3.000",
+   "3.600"
+  ],
+  "c": 2,
+  "f": "\\dot{W}_{liq} = \\dot{m} \\cdot (w_t - w_c) = \\dot{m} \\cdot c_p \\cdot [(T_3 - T_4) - (T_2 - T_1)]",
+  "r": "1. Para o ciclo Brayton ideal com processos isentrópicos de compressão (1-2) e expansão (3-4) entre as mesmas pressões (P2 = P3 e P1 = P4):\n   (T2 / T1) = (P2 / P1)^((k-1)/k) = (P3 / P4)^((k-1)/k) = (T3 / T4)\n   Substituindo os valores conhecidos:\n   600 / 300 = 1.500 / T4 => 2 = 1.500 / T4 => T4 = 750 K.\n\n2. Cálculo da potência consumida pelo compressor:\n   \\dot{W}_c = \\dot{m} · c_p · (T2 - T1) = 4,0 kg/s · 1,0 kJ/(kg·K) · (600 - 300) K = 1.200 kW.\n\n3. Cálculo da potência bruta gerada pela turbina:\n   \\dot{W}_t = \\dot{m} · c_p · (T3 - T4) = 4,0 kg/s · 1,0 kJ/(kg·K) · (1.500 - 750) K = 3.000 kW.\n\n4. Cálculo da potência líquida desenvolvida pelo ciclo:\n   \\dot{W}_{liq} = \\dot{W}_t - \\dot{W}_c = 3.000 kW - 1.200 kW = 1.800 kW.",
+  "k": "Questão clássica de Engenharia Mecânica no padrão Cesgranrio, exigindo a relação de temperaturas isentrópicas em ciclos Brayton de ar-padrão e o balanço de potência do ciclo. Note que os distratores representam a potência de compressão (1.200 kW), a potência gerada exclusivamente pela turbina (3.000 kW) e a taxa de transferência de calor fornecida na combustão (3.600 kW).",
+  "m": "Termodinâmica",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "q": "Em uma central termelétrica operando segundo um ciclo Rankine regenerativo com um aquecedor aberto de água de alimentação (mistura direta), o processo ocorre em regime permanente e o aquecedor é adiabaticamente isolado. O vapor é extraído da turbina com entalpia específica de 2.600 kJ/kg e entra no aquecedor. A água de condensado entra no aquecedor com entalpia específica de 200 kJ/kg. Da saída do aquecedor, o fluido segue para a caldeira como líquido saturado com entalpia específica de 800 kJ/kg. Desprezando as variações de energias cinética e potencial, a fração de vapor extraído da turbina em relação à vazão mássica total que escoa para a caldeira é de:",
+  "a": [
+   "15%",
+   "20%",
+   "25%",
+   "30%",
+   "35%"
+  ],
+  "c": 2,
+  "f": "y = (h_saida - h_condensado) / (h_vapor - h_condensado)",
+  "r": "Aplicando o balanço de massa e a Primeira Lei da Termodinâmica para o volume de controle que envolve o aquecedor aberto:\n1) Balanço de massa: m_total = m_vapor + m_condensado => Dividindo por m_total, define-se a fração sangrada y = m_vapor / m_total, de modo que a fração de condensado é (1 - y).\n2) Balanço de energia em regime permanente (Q = 0, W = 0, delta_ec = 0, delta_ep = 0):\ny * h_vapor + (1 - y) * h_condensado = 1 * h_saida\nSubstituindo os valores fornecidos:\ny * 2600 + (1 - y) * 200 = 800\n2600y + 200 - 200y = 800\n2400y = 600\ny = 600 / 2400 = 0,25 (ou 25%).",
+  "k": "A regeneração no ciclo Rankine eleva a temperatura média de fornecimento de calor na caldeira, aumentando o rendimento térmico do ciclo. Questões que cobram o balanço de massa e energia em aquecedores abertos (mistura) são recorrentes em provas da Cesgranrio para a área mecânica da Petrobras e subsidiárias.",
+  "m": "Termodinâmica",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "o": "ia",
+  "m": "Mecânica dos fluidos",
+  "q": "Um tanque aberto e grande tem um pequeno orifício 5 m abaixo da superfície livre. Desprezando perdas e com g = 10 m/s², a velocidade de saída é:",
+  "a": [
+   "5 m/s",
+   "7 m/s",
+   "10 m/s",
+   "50 m/s",
+   "100 m/s"
+  ],
+  "c": 2,
+  "f": "V = √(2·g·h)",
+  "r": "V = √(2 × 10 × 5) = 10 m/s.",
+  "k": "É Bernoulli entre a superfície e o jato (Torricelli)."
+ },
+ {
+  "o": "ia",
+  "m": "Termodinâmica",
+  "q": "Um sistema fechado recebe 500 kJ de calor e realiza 200 kJ de trabalho. A variação de energia interna é:",
+  "a": [
+   "−700 kJ",
+   "−300 kJ",
+   "200 kJ",
+   "300 kJ",
+   "700 kJ"
+  ],
+  "c": 3,
+  "f": "Q − W = ΔU",
+  "r": "ΔU = 500 − 200 = 300 kJ.",
+  "k": "Atenção à convenção de sinais: trabalho realizado pelo sistema é positivo."
+ },
+ {
+  "o": "ia",
+  "m": "Resistência dos materiais",
+  "q": "Dobrando o diâmetro de um eixo maciço, sob o mesmo torque, a tensão máxima de cisalhamento passa a ser:",
+  "a": [
+   "1/2 da original",
+   "1/4 da original",
+   "1/8 da original",
+   "1/16 da original",
+   "a mesma"
+  ],
+  "c": 2,
+  "f": "τ = 16·T/(π·d³)",
+  "r": "τ é inversamente proporcional a d³: 1/2³ = 1/8.",
+  "k": "1/16 vale para o ângulo de torção, que depende de d⁴."
+ },
+ {
+  "q": "Em uma central de geração de potência operando segundo o ciclo Brayton ideal de ar-padrão, o ar entra no compressor a 300 K e atinge 600 K na saída da compressão. A temperatura máxima do ciclo, medida na entrada da turbina, é de 1.500 K. Admitindo o ar como gás ideal com calor específico a pressão constante cp = 1,0 kJ/(kg.K), o trabalho líquido específico desenvolvido por esse ciclo, em kJ/kg, é",
+  "a": [
+   "300",
+   "450",
+   "600",
+   "750",
+   "900"
+  ],
+  "c": 1,
+  "f": "w_liq = cp * [(T3 - T4) - (T2 - T1)]",
+  "r": "1. Para o ciclo Brayton ideal, a razão de pressões no compressor é a mesma da turbina: P2/P1 = P3/P4 = rp.\n2. Na compressão isentrópica (1-2): T2/T1 = rp^((k-1)/k) = 600 / 300 = 2.\n3. Na expansão isentrópica (3-4): T3/T4 = rp^((k-1)/k) = 2 => T4 = T3 / 2 = 1.500 / 2 = 750 K.\n4. O trabalho específico consumido pelo compressor é: wc = cp * (T2 - T1) = 1,0 * (600 - 300) = 300 kJ/kg.\n5. O trabalho específico fornecido pela turbina é: wt = cp * (T3 - T4) = 1,0 * (1.500 - 750) = 750 kJ/kg.\n6. Portanto, o trabalho líquido específico do ciclo é: w_liq = wt - wc = 750 - 300 = 450 kJ/kg.",
+  "k": "Pegadinhas comuns: esquecer de subtrair o trabalho do compressor e assinalar o trabalho da turbina (750 kJ/kg); calcular apenas o trabalho do compressor (300 kJ/kg); ou confundir com o calor fornecido na câmara de combustão q_in = cp * (T3 - T2) = 900 kJ/kg.",
+  "m": "Termodinâmica",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "q": "Um eixo de transmissão cilíndrico, maciço e de seção constante, deve operar submetido simultaneamente a um momento fletor de 300 N·m e a um momento de torção de 400 N·m. Para o dimensionamento estático baseado na teoria da máxima tensão de cisalhamento (critério de Tresca), adota-se o momento de torção equivalente Te = sqrt(M^2 + T^2). Considerando que a tensão admissível ao cisalhamento do material é igual a (64/pi) MPa, o diâmetro mínimo desse eixo, em milímetros, deve ser igual a",
+  "a": [
+   "25",
+   "40",
+   "50",
+   "60",
+   "80"
+  ],
+  "c": 2,
+  "f": "Te = sqrt(M^2 + T^2); tau = 16*Te / (pi*d^3)",
+  "r": "1) Cálculo do momento de torção equivalente (Te):\nTe = sqrt(300^2 + 400^2) = sqrt(90.000 + 160.000) = sqrt(250.000) = 500 N·m = 500.000 N·mm.\n\n2) Aplicação da fórmula da tensão de cisalhamento na torção para seção circular maciça:\ntau_max = 16 * Te / (pi * d^3).\n\n3) Impondo a condição de segurança (tau_max <= tau_adm):\n16 * 500.000 / (pi * d^3) = 64 / pi\n8.000.000 / (pi * d^3) = 64 / pi\nCancelando pi em ambos os lados:\n64 * d^3 = 8.000.000\nd^3 = 8.000.000 / 64 = 125.000 mm^3\nd = (125.000)^(1/3) = 50 mm.",
+  "k": "Atenção às unidades: é fundamental converter o torque de N·m para N·mm (multiplicando por 10^3) para compatibilizar com a tensão em MPa (N/mm^2) e obter o diâmetro diretamente em milímetros.",
+  "m": "Elementos de máquinas",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "q": "Um rolamento rígido de esferas com capacidade de carga dinâmica nominal C = 36 kN opera sob uma carga radial equivalente constante P = 6 kN, acoplado a um eixo que gira com velocidade angular constante de 1.200 rpm. Considerando a confiabilidade de 90%, a vida nominal L10 desse rolamento, expressa em horas de funcionamento, é de",
+  "a": [
+   "216",
+   "500",
+   "1.500",
+   "3.000",
+   "18.000"
+  ],
+  "c": 3,
+  "f": "L10h = (10^6 / (60 * n)) * (C / P)^p",
+  "r": "Para rolamentos rígidos de esferas, o expoente da equação de vida é p = 3 (para rolamentos de rolos seria p = 10/3). A vida nominal L10 em milhões de rotações é dada por: L10 = (C / P)^p = (36 / 6)^3 = 6^3 = 216 milhões de rotações (216 * 10^6 rev). Convertendo para horas de funcionamento (L10h): L10h = (L10 * 10^6) / (60 * n) = (216 * 10^6) / (60 * 1.200) = (216 * 10^6) / 72.000 = 216.000 / 72 = 3.000 horas.",
+  "k": "Pegadinha comum: esquecer de converter a velocidade de rotação de minutos para horas (fator 60 no denominador), ou confundir o expoente de esferas (p = 3) com o de rolos (p = 10/3) ou adotar p = 2 (levando a 500 h). Outro erro frequente é parar em 216, confundindo a vida em milhões de rotações com o tempo em horas.",
+  "m": "Elementos de máquinas",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "q": "Um eixo de transmissão cilíndrico e maciço, feito de aço com módulo de elasticidade transversal G = 80 GPa e comprimento de 2 m, deve transmitir um torque constante de 1.250 · π N·m. Para garantir a rigidez torcional do sistema, o ângulo de torção máximo admissível ao longo de todo o comprimento do eixo é de 0,01 rad. O valor do diâmetro mínimo que esse eixo deve ter para atender a esse critério de rigidez, em mm, é",
+  "a": [
+   "50",
+   "75",
+   "100",
+   "125",
+   "150"
+  ],
+  "c": 2,
+  "f": "J = π · d⁴ / 32; θ = (T · L) / (G · J)",
+  "r": "Momento polar de inércia em função do diâmetro: θ = (32 · T · L) / (π · G · d⁴)\nIsolamento da quarta potência do diâmetro: d⁴ = (32 · 1.250 · π · 2) / (π · 80 · 10⁹ · 0,01) = 80.000 / 800.000.000 = 10⁻⁴ m⁴\nCálculo do diâmetro mínimo: d = (10⁻⁴)¹/⁴ = 0,1 m = 100 mm\nResposta: 100 mm",
+  "k": "A pegadinha clássica é calcular a relação usando o raio polar (J = π · r⁴ / 2), obtendo r = 50 mm, e esquecer de dobrar para achar o diâmetro, marcando incorretamente a alternativa com 50.",
+  "m": "Elementos de máquinas",
+  "o": "ia",
+  "g": 1
+ },
+ {
+  "q": "Na qualificação do procedimento de soldagem de uma tubulação de grande diâmetro pelo processo a arco submerso (SAW), foram registrados os seguintes parâmetros operacionais:\n\n- Tensão de soldagem: 30 V\n- Corrente de soldagem: 400 A\n- Velocidade de soldagem: 24 cm/min\n- Rendimento térmico do processo: 0,90\n\nNessas condições operacionais, o aporte térmico líquido introduzido na junta, expresso em kJ/mm, é igual a",
+  "a": [
+   "0,45",
+   "1,80",
+   "2,70",
+   "3,00",
+   "4,50"
+  ],
+  "c": 2,
+  "f": "H = η · U · I / v; v = d / t",
+  "r": "Conversão da velocidade: v = 240 mm / 60 s = 4 mm/s\nCálculo da potência elétrica: P = 30 · 400 = 12.000 W\nCálculo do aporte térmico líquido: H = 0,90 · 12.000 / 4 = 2.700 J/mm = 2,70 kJ/mm\nResposta: 2,70 kJ/mm",
+  "k": "Pegadinha clássica da Cesgranrio: esquecer a eficiência térmica leva a 3,00 kJ/mm (aporte bruto), e errar a conversão de cm/min para mm/s conduz a 0,45 ou 4,50 kJ/mm.",
+  "m": "Materiais e soldagem",
+  "o": "ia",
+  "g": 1
+ }
+]
