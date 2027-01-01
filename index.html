@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo para Concurso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f2;--card:#fff;--ink:#0d2b30;--mut:#557075;--line:#cbdad8;--deep:#06444d;--sun:#ffc21c;--ok:#137a4b;--no:#b3362b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08191c;--card:#10272b;--ink:#e4efee;--mut:#94adb0;--line:#264348;--deep:#0c4f59;--ok:#55cf94;--no:#ff8b7e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:16px}
+.w{max-width:760px;margin:auto}
+h1{margin:0;font-size:1.3rem}h2{font-size:1.15rem}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+button,select,a.b{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;text-decoration:none}
+nav button{background:none;border:0;color:#fff;white-space:nowrap}
+nav button[aria-current]{background:#fff;color:#06444d}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.go{background:var(--sun);color:#1d1600;border:0;font-weight:700}
+.big{width:100%;padding:20px;font-size:1.3rem;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats b{display:block;font-size:1.7rem}
+.week{display:flex;gap:6px;margin-top:8px}
+.week span{flex:1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:6px 0;font-size:.8rem}
+.week .on{background:var(--sun);color:#1d1600}
+.alt{display:block;width:100%;text-align:left;margin:6px 0}
+.alt.ok{border:2px solid var(--ok)}.alt.no{border:2px solid var(--no)}.alt.sel{border:2px solid var(--sun)}
+.mut{color:var(--mut)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{background:var(--ok)}.bar u{background:var(--no)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal>*{text-align:center;padding:6px 0;font-size:.85rem}
+.cal .on{background:#3b6fd8;border-color:#3b6fd8;color:#fff;font-weight:700}
+.cols{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding-top:8px}
+.col{text-align:center;font-size:.8rem;min-width:30px}
+.col div{display:flex;flex-direction:column;justify-content:flex-end;height:140px}
+.col i{background:var(--ok)}.col u{background:var(--no)}
+#rel{position:sticky;top:0;background:var(--deep);color:#fff;padding:10px;border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.cal .sel{outline:3px solid var(--deep);outline-offset:-1px}
+button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mat{border-left:6px solid var(--c)}.mat h2,.tag{color:var(--c);font-weight:700}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+.pizza{width:160px;height:160px;border-radius:50%;margin:8px auto}
+#festa{position:fixed;inset:0;z-index:9;background:#06292ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.tanque{width:120px;height:150px;border:5px solid #fff;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end}
+.tanque i{width:100%;height:0;background:#ffc21c;animation:enche 1.4s ease-out forwards}
+.gota{width:26px;height:26px;background:#ffc21c;border-radius:0 50% 50% 50%;transform:rotate(45deg);animation:cai .5s ease-in 3}
+#festa b{font-size:3rem}
+@keyframes enche{to{height:85%}}
+@keyframes cai{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.gota{animation:none}.tanque i{animation:none;height:85%}}
+.res{border-left:4px solid var(--sun);padding-left:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* painel de instrumentos */
+:root{--bg:#e7edee;--card:#fbfdfd;--line:#c3d1d3;--deep:#073b47;--sun:#ffbe0b;--azul:#2f6bd8}
+@media(prefers-color-scheme:dark){:root{--bg:#06171c;--card:#0d252c;--line:#224149;--deep:#0a3742;--azul:#5b93f5}}
+body{font-family:Barlow,"Segoe UI",system-ui,sans-serif;font-size:17px}
+h1,h2,summary,.stats b,.big,#festa b,#rel{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:14px 16px 0;border-bottom:4px solid var(--sun)}
+h1{font-size:1.6rem;letter-spacing:.01em}
+h2{margin:0 0 10px;font-size:1.3rem;line-height:1.2}
+nav{gap:2px;margin-top:10px;scrollbar-width:none}
+nav button{border-radius:8px 8px 0 0;padding:9px 14px;font-weight:500;opacity:.8}
+nav button[aria-current]{background:var(--sun);color:#1d1600;opacity:1;font-weight:600}
+main{padding:20px 16px 32px}
+.card{border-radius:14px;padding:18px;margin-bottom:14px}
+button,select,a.b{min-height:44px;border-radius:10px}
+a.b{display:inline-flex;align-items:center}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+button:active{transform:translateY(1px)}
+.cal>span{border-radius:8px}
+.cal .on{background:var(--azul);border-color:var(--azul)!important}
+.stats{padding:0;background:var(--deep);color:#fff;border:0;overflow:hidden}
+.stats>div{padding:14px 4px;border-left:1px solid #ffffff26;font-size:.9rem}
+.stats>div:first-child{border:0}
+.stats b{font-size:2.1rem;line-height:1.1}
+.stats b[style]{filter:brightness(1.9) saturate(.9)}
+.medidor{display:flex;align-items:center;gap:18px}
+.medidor svg{width:150px;flex:none}
+.medidor h2{margin:0}
+.medidor p{margin:4px 0 0}
+.alt{padding:12px 14px;line-height:1.4}
+.alt.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.alt.no{background:color-mix(in srgb,var(--no) 14%,var(--card))}
+.big{min-height:64px;border-radius:14px;box-shadow:0 4px 0 #b98700}
+.big[data-go]{position:sticky;bottom:12px;z-index:4}
+.bar{height:10px;border-radius:9px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--azul);vertical-align:-3px;margin-right:6px}
+.mat{border-left-width:8px}
+@media(max-width:420px){.medidor svg{width:124px}.stats b{font-size:1.7rem}}
+.vids{margin:0 0 16px;padding-left:28px;font-size:.95rem}.vids li{margin:6px 0}.vids a{color:var(--azul)}
+.selo{font-size:.75rem;border:1px solid var(--sun);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.fig{max-width:100%;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Estudo para Concurso</h1><nav></nav></div></header>
+<main class="w"></main>
+<script>
+// Questões geradas por IA. c = índice da correta
+const Q=[
+{m:"Mecânica dos fluidos",q:"Qual a pressão manométrica a 10 m de profundidade em água (ρ = 1000 kg/m³, g = 10 m/s²)?",a:["1 kPa","10 kPa","100 kPa","200 kPa","1000 kPa"],c:2,f:"p = ρ·g·h"},
+{m:"Termodinâmica",q:"Qual o rendimento de um ciclo de Carnot entre 600 K e 300 K?",a:["25%","50%","60%","75%","100%"],c:1,f:"η = 1 − Tf/Tq"},
+{m:"Resistência dos materiais",q:"Uma barra de 100 mm² sofre tração de 10 kN. Qual a tensão normal?",a:["1 MPa","10 MPa","50 MPa","100 MPa","1000 MPa"],c:3,f:"σ = F/A"},
+{m:"Transferência de calor",q:"Parede plana: k = 1 W/m·K, L = 0,2 m, A = 10 m², ΔT = 20 K. Qual a taxa de calor?",a:["1000 W","100 W","200 W","400 W","2000 W"],c:0,f:"q = k·A·ΔT/L"},
+{m:"Elementos de máquinas",q:"Um eixo transmite 100 N·m a 50 rad/s. Qual a potência?",a:["0,5 kW","2 kW","2,5 kW","50 kW","5 kW"],c:4,f:"P = T·ω"},
+{m:"Mecânica dos fluidos",q:"Em escoamento incompressível, o diâmetro do tubo cai pela metade. A velocidade:",a:["cai pela metade","dobra","triplica","quadruplica","não muda"],c:3,f:"A₁·V₁ = A₂·V₂"}];
+const RES=[
+["p = 1000 × 10 × 10 = 100 000 Pa = 100 kPa.","Pressão manométrica não soma a atmosférica. A absoluta seria cerca de 200 kPa, o distrator clássico."],
+["η = 1 − 300/600 = 0,5, ou seja, 50%.","Use sempre temperaturas em kelvin."],
+["A = 100 mm². σ = 10 000 N / 100 mm² = 100 MPa.","N/mm² é igual a MPa, o que poupa conversão."],
+["q = 1 × 10 × 20 / 0,2 = 1000 W.","A resistência térmica é L/(kA) = 0,02 K/W."],
+["P = 100 × 50 = 5000 W = 5 kW.","Se vier em rpm, converta antes: ω = 2πn/60."],
+["A área é proporcional a D². Com D/2 a área vira A/4, então V₂ = 4·V₁.","A pegadinha é responder que dobra, esquecendo o quadrado."]];
+Q.forEach((q,i)=>{q.id=i;q.o="ia";q.r=RES[i][0];q.k=RES[i][1]});
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function add(x){const id="c:"+x.q;if(Q.some(q=>q.id==id))return;Q.push({id,img:x.img?esc(x.img):"",g:x.g,o:x.o=="ia"?"ia":"ces",c:+x.c,a:x.a.map(esc),m:esc(x.m),q:esc(x.q),f:esc(x.f),r:esc(x.r),k:esc(x.k)})}
+const TEMAS=["Mecânica dos fluidos","Termodinâmica","Transferência de calor","Resistência dos materiais","Elementos de máquinas","Materiais e soldagem","Vibrações","Máquinas de fluxo","Português","Inglês"];
+let S={h:[],f:[],t:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("sonda")))}catch(e){}
+(S.imp||[]).forEach(add);
+const save=()=>{try{localStorage.setItem("sonda",JSON.stringify(S))}catch(e){}};
+const M=document.querySelector("main"),N=document.querySelector("nav");
+const dia=(d=new Date())=>d.toLocaleDateString("sv");
+const atras=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+let tab="Início",cur,sim,timer,org="ia",so="ces",per="Semana",sel=new Date();
+const fig=q=>q.img?`<img class="fig" src="${q.img}" alt="Figura da questão">`:"";
+const by=id=>Q.find(q=>q.id==id);
+const COR={"Termodinâmica":"#e0662b","Mecânica dos fluidos":"#1f87d6","Transferência de calor":"#d6404e","Resistência dos materiais":"#8a63d2","Elementos de máquinas":"#22966a","Materiais e soldagem":"#a9761f","Vibrações":"#c7458f","Máquinas de fluxo":"#1598a3","Português":"#6b8e23","Inglês":"#5b6ee1"};
+const cor=m=>`style="--c:${COR[m]||"#6a8288"}"`;
+function fracas(){const n={};S.h.forEach(x=>{const q=by(x.i);if(q&&!x.ok)n[q.m]=(n[q.m]||0)+1});const l=Object.entries(n).sort((a,b)=>b[1]-a[1]);
+ return `<div class="card"><h2>Matérias em que você mais erra</h2>${l.length?l.map(([m,v])=>`<p ${cor(m)}><span class="tag">${m}</span>: ${v} erro(s)</p><div class="bar"><i style="width:${100*v/l[0][1]}%;background:${COR[m]||"#6a8288"}"></i></div>`).join(""):'<p class="mut">Nenhum erro registrado ainda.</p>'}</div>`}
+const IA={"gemini-3.8-flash":"Gemini 3.8 Flash (nível gratuito)"};
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}};
+const prov=m=>m.startsWith("claude")?"claude":"g";
+async function chama(mod,k,txt){const c=prov(mod)=="claude";
+ const r=await fetch(c?"https://api.anthropic.com/v1/messages":`https://generativelanguage.googleapis.com/v1beta/models/${mod}:generateContent`,{method:"POST",
+  headers:c?{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}:{"Content-Type":"application/json","x-goog-api-key":k},
+  body:JSON.stringify(c?{model:mod,max_tokens:8000,messages:[{role:"user",content:txt}]}:{contents:[{parts:[{text:txt}]}],generationConfig:{responseMimeType:"application/json"}})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error?.message||"erro "+r.status);
+ return c?j.content.filter(b=>b.type=="text").map(b=>b.text).join(""):j.candidates[0].content.parts.map(p=>p.text||"").join("")}
+async function gerar(){const k=document.getElementById("key").value.trim(),mod=document.getElementById("mod").value,m=document.getElementById("gm").value,st=document.getElementById("st");
+ if(!k){st.textContent="Cole sua chave do Google AI Studio.";return}
+ guarda("key-"+prov(mod),k);guarda("mod",mod);st.textContent="Gerando...";
+ try{const t=await chama(mod,k,`Crie uma questão inédita de ${m} no estilo Cesgranrio para Engenharia Mecânica, sem depender de figura. Resolva e confira antes de responder. Responda só um JSON: {"q":"enunciado","a":["5 alternativas"],"c":índice da correta de 0 a 4,"f":"fórmula","r":"resolução","k":"comentário"}`);
+  const x=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+  if(!x.q||x.a?.length!=5||!x.a[x.c])throw new Error("resposta incompleta, tente de novo");
+  Object.assign(x,{m,o:"ia",g:1});add(x);S.imp=[...(S.imp||[]),x];save();cur={i:"c:"+x.q};draw()
+ }catch(e){st.textContent="Não foi possível gerar: "+e.message}}
+
+function streak(){const s=new Set(S.h.map(x=>x.d));let i=s.has(dia())?0:1,n=0;while(s.has(dia(atras(i++))))n++;return n}
+function festa(){const e=document.createElement("div");e.id="festa";e.setAttribute("role","status");e.innerHTML=`<div class="gota"></div><div class="tanque"><i></i></div><b>${streak()}</b><p>dia(s) seguidos. Tanque abastecido!</p><p>Toque para continuar</p>`;e.onclick=()=>e.remove();document.body.append(e);setTimeout(()=>e.remove(),4000)}
+function due(id){const q=by(id);if(q.o!="ces")return true;const h=S.h.filter(x=>x.i==id);let n=0;while(n<h.length&&h[h.length-1-n].ok)n++;if(!n)return true;return (new Date(dia())-new Date(h[h.length-1].d))/864e5>=7*2**(n-1)}
+function reg(i,ok){const primeira=!S.h.some(x=>x.d==dia());S.h.push({d:dia(),i,ok});if(!S.f.includes(i))S.f.push(i);save();if(primeira)festa()}
+function nova(){const nota=id=>{const k=S.h.map(x=>x.i).lastIndexOf(id);return k<0?-2e6:S.h[k].ok?k:k-1e6};
+ const l=Q.filter(q=>q.o==org&&due(q.id)).map(q=>q.id).sort((a,b)=>nota(a)-nota(b));cur=l.length?{i:l[0]}:null;tab="Questão";draw()}
+const doDia=d=>S.h.filter(x=>x.d==dia(d));
+function painel(){const y=sel.getFullYear(),m=sel.getMonth();
+ const p=Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Date(y,m,i+1)),com=p.filter(d=>doDia(d).length),max=Math.max(5,...p.map(d=>doDia(d).length));
+ const h=com.flatMap(doDia),ok=h.filter(x=>x.ok).length,pc=h.length?Math.round(100*ok/h.length):0;
+ return `<div class="card"><h2>Acertos e erros do mês</h2>${h.length?`<div class="pizza" role="img" aria-label="${pc}% de acertos" style="background:conic-gradient(var(--ok) ${pc}%,var(--no) 0)"></div><p style="text-align:center"><span style="color:var(--ok)">Acertos: ${ok} (${pc}%)</span><br><span style="color:var(--no)">Erros: ${h.length-ok} (${100-pc}%)</span></p>`:'<p class="mut">Nenhuma questão neste mês.</p>'}</div>
+ <!--c--><div class="card"><div class="row"><button data-mv="-1" aria-label="Mês anterior">‹</button><b>${sel.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase())}</b><button data-mv="1" aria-label="Próximo mês">›</button></div>
+ <div class="cal">${[..."DSTQQSS"].map(x=>`<span class="mut">${x}</span>`).join("")}${"<span></span>".repeat(p[0].getDay())}${p.map(d=>`<span class="${doDia(d).length?"on":""}" style="border:1px solid var(--line);border-radius:6px">${d.getDate()}</span>`).join("")}</div></div>`}
+// meses 1 a 9: conteúdo novo; 10 a 12: revisão
+const PLANO=[
+["Termodinâmica:Propriedades e gases|1ª lei","Mecânica dos fluidos:Hidrostática|Continuidade","Português:Interpretação"],
+["Termodinâmica:Entalpia|2ª lei|Entropia","Mecânica dos fluidos:Bernoulli","Português:Concordância"],
+["Resistência dos materiais:Tensão e deformação|Torção|Flexão","Mecânica dos fluidos:Análise dimensional","Inglês:Interpretação"],
+["Mecânica dos fluidos:Escoamento viscoso|Perda de carga","Transferência de calor:Condução|Convecção","Português:Regência e crase"],
+["Transferência de calor:Radiação|Trocadores de calor","Termodinâmica:Ciclos de potência|Refrigeração","Português:Pontuação"],
+["Resistência dos materiais:Flambagem|Critérios de falha","Elementos de máquinas:Eixos|Fadiga|Parafusos"],
+["Elementos de máquinas:Engrenagens|Mancais","Máquinas de fluxo:Bombas|Cavitação","Inglês:Vocabulário técnico"],
+["Máquinas de fluxo:Compressores|Turbinas","Materiais e soldagem:Diagramas de fases|Tratamentos térmicos"],
+["Materiais e soldagem:Corrosão|Processos de soldagem","Vibrações:Vibração livre|Amortecimento|Vibração forçada"],
+["Revisão: matérias em que você mais erra"],["Revisão: fórmulas e provas anteriores"],["Revisão final: erros e simulados completos"]];
+const ROTINA=[[2,"20 a 30 min: 2 questões e um trecho de videoaula"],[3,"30 a 40 min: 3 questões e revisão de 1 fórmula"],[4,"45 min: 4 questões; 1 simulado por mês no fim de semana"],[5,"60 min: 5 questões; simulado completo a cada 2 semanas"]];
+const mesAtual=()=>{const h=new Date();return Math.max(0,Math.min(11,(h.getFullYear()-2027)*12+h.getMonth()))};
+const fase=i=>ROTINA[i/3|0];
+const nomeMes=i=>new Date(2027,i,1).toLocaleDateString("pt-BR",{month:"long"}).replace(/^./,c=>c.toUpperCase());
+const F={
+"Termodinâmica":[["Q − W = ΔU","Q=calor recebido;W=trabalho realizado;ΔU=variação da energia interna"],["η = 1 − Tf/Tq","η=rendimento de Carnot;Tf=temperatura da fonte fria (K);Tq=temperatura da fonte quente (K)"],["P·V = n·R·T","P=pressão absoluta;V=volume;n=número de mols;R=constante dos gases;T=temperatura absoluta"],["H = U + P·V","H=entalpia;U=energia interna;P=pressão;V=volume"]],
+"Mecânica dos fluidos":[["p = ρ·g·h","p=pressão manométrica;ρ=massa específica;g=gravidade;h=profundidade"],["Re = ρ·V·D/μ","Re=número de Reynolds;ρ=massa específica;V=velocidade média;D=diâmetro;μ=viscosidade dinâmica"],["hf = f·(L/D)·V²/(2g)","hf=perda de carga;f=fator de atrito;L=comprimento;D=diâmetro;V=velocidade;g=gravidade"],["E = ρ·g·V","E=empuxo;ρ=massa específica do fluido;g=gravidade;V=volume deslocado"]],
+"Transferência de calor":[["q = k·A·ΔT/L","q=taxa de calor;k=condutividade térmica;A=área;ΔT=diferença de temperatura;L=espessura"],["q = h·A·(Ts − T∞)","q=taxa de calor;h=coeficiente de convecção;A=área;Ts=temperatura da superfície;T∞=temperatura do fluido"],["q = ε·σ·A·(Ts⁴ − Tviz⁴)","q=taxa líquida;ε=emissividade;σ=constante de Stefan-Boltzmann;A=área;Ts=temperatura da superfície;Tviz=temperatura da vizinhança"]],
+"Resistência dos materiais":[["σ = F/A","σ=tensão normal;F=força axial;A=área"],["δ = P·L/(A·E)","δ=alongamento;P=carga axial;L=comprimento;A=área;E=módulo de elasticidade"],["σ = M·y/I","σ=tensão de flexão;M=momento fletor;y=distância à linha neutra;I=momento de inércia"],["τ = T·r/J","τ=tensão de cisalhamento;T=torque;r=raio;J=momento polar de inércia"]],
+"Elementos de máquinas":[["P = T·ω","P=potência;T=torque;ω=velocidade angular"],["i = Z₂/Z₁","i=relação de transmissão;Z₂=dentes da coroa;Z₁=dentes do pinhão"]],
+"Vibrações":[["ωn = √(k/m)","ωn=frequência natural;k=rigidez;m=massa"],["ζ = c/(2·√(k·m))","ζ=fator de amortecimento;c=coeficiente de amortecimento;k=rigidez;m=massa"]]};
+let fm,fx,ver=false;
+const VID={"Termodinâmica: Propriedades e gases": ["yTY5tzzAZy4|Exercício 3.10 do Moran e Shapiro"], "Termodinâmica: 1ª lei": ["kvU0aBo495Y|1ª lei para volume de controle, exercício", "IpGYtSU1nGE|1ª lei, exercícios resolvidos", "aT1F2IAHUd8|Resolução Cesgranrio 2018: elétrica e termologia|1"], "Termodinâmica: Entalpia": ["ZaTWm3SWye0|Entalpia: 1ª lei à pressão constante"], "Termodinâmica: 2ª lei": ["pn1UH_OuenU|2ª lei, exercício resolvido", "8bKMNQcPyIk|2ª lei, questão resolvida"], "Termodinâmica: Entropia": ["8GeQQyA9GaY|Prova Petrobras 2018 Mecânica (prova inteira)|1"], "Termodinâmica: Ciclos de potência": ["6_Tult3Y_8Y|Ciclo Rankine, exercício resolvido"], "Termodinâmica: Refrigeração": ["YRzSp7Qrl3U|Ciclo de refrigeração, exercício", "MRjHCExxPy0|Coeficiente de desempenho"], "Mecânica dos fluidos: Hidrostática": ["812CNLuCDWU|Petrobras 2022, questão 58: pressão hidrostática|1"], "Mecânica dos fluidos: Continuidade": ["3SWjUqGbHH8|Equação da continuidade: teoria e exercícios", "C-mEB5Fdzm4|Exercícios de continuidade"], "Mecânica dos fluidos: Análise dimensional": ["EBfFVCSDpQA|Teorema Pi de Buckingham"], "Mecânica dos fluidos: Escoamento viscoso": ["oQ7LI3KotT0|Petrobras 2022, questão 57: viscosidade|1", "aqwy5Npae2g|Reynolds: laminar e turbulento"], "Transferência de calor: Condução": ["D-IlQ9pEo_s|Resistência térmica em parede plana", "I0cGe42YcQI|Paredes em série"], "Transferência de calor: Convecção": ["c75skrZn-yU|Convecção em placa plana, exercício"], "Transferência de calor: Trocadores de calor": ["JKEx1gArXpo|Petrobras 2014, questão 64: trocador de calor|1"], "Resistência dos materiais: Tensão e deformação": ["zpH4W2xeejM|Petrobras 2025: resistência dos materiais|1", "Oz-SINpts74|Exercício de alongamento"], "Resistência dos materiais: Torção": ["iuPe-v47apg|Torção em eixos circulares", "q0DH0Pcixxg|Dimensionamento de eixo à torção"], "Resistência dos materiais: Flexão": ["mPPlROd_xtk|Diagramas de cortante e momento fletor", "L53omDc39Bg|Tensões normais na flexão"], "Resistência dos materiais: Flambagem": ["CZPyrotmUPs|Carga crítica de Euler (Hibbeler 13.3)"], "Resistência dos materiais: Critérios de falha": ["InCpvin_6no|Tresca, von Mises, Rankine e Mohr"], "Elementos de máquinas: Eixos": ["ijC3DmAIPrg|Petrobras 2014: elementos de máquinas|1", "aVQgpUVdAL8|Dimensionamento de eixo"], "Elementos de máquinas: Engrenagens": ["LZjEIIlTGZw|Dimensionamento de engrenagens"], "Elementos de máquinas: Mancais": ["HUnoxLALoJY|Mancais de rolamento", "DsozRgS0hh8|Mancal de deslizamento, exemplo"], "Elementos de máquinas: Parafusos": ["c1UCF2d4DuU|Transpetro, manutenção mecânica: elementos de máquinas|1", "luHRbPgqxB8|Telecurso: parafusos"], "Elementos de máquinas: Fadiga": ["FBYMz1taivo|Aula de fadiga"], "Materiais e soldagem: Diagramas de fases": ["TZjLcZg341k|Diagrama ferro-carbono"], "Materiais e soldagem: Tratamentos térmicos": ["7MEOgL-b6Ns|Normalização, têmpera e revenimento"], "Materiais e soldagem: Processos de soldagem": ["cfjIRJsmd14|Processos de soldagem: o básico"], "Vibrações: Vibração livre": ["7HDSvLRU0kQ|Frequência natural sem amortecimento", "2_ruXzaOq_k|Exercício de vibração livre"], "Vibrações: Amortecimento": ["aJnMNbEmTQs|Vibração com amortecimento viscoso", "r6nXiZkXaDo|Exercício de sistema amortecido"], "Vibrações: Vibração forçada": ["qDqpvcLLd8Y|Vibração forçada harmônica", "5tNqIKCa2RE|Fator de ampliação e ressonância"], "Máquinas de fluxo: Bombas": ["BaswHTvRaNQ|Prova Petrobras: bomba centrífuga|1", "OTlwZSAdqOE|Prova Petrobras: bombas, exercício 4|1"], "Máquinas de fluxo: Cavitação": ["ko9qDMAR-88|Cavitação e NPSH, exercício", "cxncLeHSuLE|Como calcular o NPSH"], "Português: Interpretação": ["gpX1iFArbqU|Interpretação de texto Cesgranrio|1", "_bU4empMZic|Petrobras 2026: interpretação de textos|1"], "Português: Concordância": ["W74A4nmkEac|Concordância nominal Cesgranrio|1"], "Português: Regência e crase": ["3hszhndqxBM|Crase: questões Cesgranrio|1", "KN3D3pcC96o|Emprego da crase, Cesgranrio|1"], "Português: Pontuação": ["xhprVoNxKDA|Aulão de exercícios Cesgranrio (geral)|1"], "Inglês: Interpretação": ["tjSRAUbCpb4|Aulão de exercícios Cesgranrio|1", "4YxL-tdVI60|Correção da prova Petrobras 2023|1"], "Inglês: Vocabulário técnico": ["4ErusGCMclc|Inglês para Cesgranrio, do zero|1"]};
+function videos(k){const l=(VID[k]||[]).map(v=>{const [id,t,c]=v.split("|");return `<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${t}</a>${c?' <span class="selo">Cesgranrio/Petrobras</span>':""}</li>`}).join("");return l?`<ul class="vids">${l}</ul>`:'<p class="mut vids">Sem vídeo selecionado. Use "Buscar mais".</p>'}
+function sorteia(){const l=F[fm].filter(f=>f!==fx);fx=l[Math.random()*l.length|0];ver=false;S.fv=[...new Set([...(S.fv||[]),fx[0]])];save();draw()}
+const SUB={
+"Termodinâmica":["Propriedades e gases","1ª lei","Entalpia","2ª lei","Entropia","Ciclos de potência","Refrigeração"],
+"Mecânica dos fluidos":["Hidrostática","Continuidade","Bernoulli","Análise dimensional","Escoamento viscoso","Perda de carga"],
+"Transferência de calor":["Condução","Convecção","Radiação","Trocadores de calor"],
+"Resistência dos materiais":["Tensão e deformação","Torção","Flexão","Flambagem","Critérios de falha"],
+"Elementos de máquinas":["Eixos","Engrenagens","Mancais","Parafusos","Fadiga"],
+"Materiais e soldagem":["Diagramas de fases","Tratamentos térmicos","Corrosão","Processos de soldagem"],
+"Vibrações":["Vibração livre","Amortecimento","Vibração forçada"],
+"Máquinas de fluxo":["Bombas","Cavitação","Compressores","Turbinas"],
+"Português":["Interpretação","Concordância","Regência e crase","Pontuação"],
+"Inglês":["Interpretação","Vocabulário técnico"]};
+// manômetro da meta diária
+function medidor(v,max){const p=Math.min(1,v/max),a=Math.PI*(1-p),x=(r,t)=>(60+r*Math.cos(t)).toFixed(1),y=(r,t)=>(62-r*Math.sin(t)).toFixed(1);
+ const marcas=Array.from({length:max+1},(_,i)=>{const t=Math.PI*(1-i/max);return `<line x1="${x(38,t)}" y1="${y(38,t)}" x2="${x(44,t)}" y2="${y(44,t)}" stroke="var(--mut)" stroke-width="1.5"/>`}).join("");
+ return `<svg viewBox="0 0 120 84" role="img" aria-label="${v} de ${max} questões hoje"><path d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="var(--line)" stroke-width="9"/>${p?`<path d="M10 62A50 50 0 0 1 ${x(50,a)} ${y(50,a)}" fill="none" stroke="var(--sun)" stroke-width="9"/>`:""}${marcas}<line x1="60" y1="62" x2="${x(35,a)}" y2="${y(35,a)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="5" fill="var(--ink)"/><text x="60" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${v} de ${max}</text></svg>`}
+const V={
+"Início"(){const ok=S.h.filter(x=>x.ok).length,hoje=S.h.filter(x=>x.d==dia()).length,meta=fase(mesAtual())[0],[graf,cal]=painel().split("<!--c-->");
+ return cal+`<div class="card medidor">${medidor(hoje,meta)}<div><h2>🔥 ${streak()} dia(s) seguidos</h2><p>${hoje>=meta?"Meta de hoje cumprida.":(meta-hoje==1?"Falta 1":"Faltam "+(meta-hoje))+" para a meta de hoje."}</p></div></div>
+ <div class="card stats"><div><b>${S.h.length}</b>feitas</div><div><b style="color:var(--ok)">${ok}</b>acertos</div><div><b style="color:var(--no)">${S.h.length-ok}</b>erros</div><div><b>${S.h.length?Math.round(100*ok/S.h.length):0}%</b>taxa</div></div>`+graf+fracas()+`<button class="go big" data-go>Fazer questão</button>`},
+"Cronograma"(){const at=mesAtual();return `<p>Plano de janeiro a dezembro de 2027. Marcar um tema aqui também marca na aba Conteúdo.</p>`+PLANO.map((l,i)=>{const [q,rot]=fase(i);
+ return `<details class="card" ${i==at?"open":""}><summary>${nomeMes(i)}${i==at?" (mês atual)":""}</summary><p><b>Rotina diária:</b> ${rot}.</p>${l.map(g=>{const [m,t]=g.split(":");if(i>8)return `<p>${g}</p>`;
+ return `<div class="mat" style="--c:${COR[m]};padding-left:10px;margin:10px 0"><span class="tag">${m}</span>${t.split("|").map(x=>{const k=m+": "+x;return `<br><label><input type="checkbox" data-t="${k}" ${(S.sub||[]).includes(k)?"checked":""}> ${x}</label>`}).join("")}</div>`}).join("")}</details>`}).join("")},
+"Questão"(){const abas=`<div class="row" style="justify-content:start">${[["ces","Cesgranrio"],["ia","Geradas por IA"]].map(([k,n])=>`<button data-org="${k}" aria-pressed="${k==org}">${n}</button>`).join("")}</div>`;
+ const imp=org=="ces"?`<p><label>Importar questões (arquivo .json): <input type="file" accept=".json" id="imp"></label></p>`:"";
+ const mod="gemini-3.8-flash",k=guarda("key-g")||guarda("gkey");
+ const ger=org=="ia"?`<div class="card"><h2>Gerar questão nova</h2><p><select id="mod" aria-label="Modelo de IA">${Object.entries(IA).map(([v,n])=>`<option value="${v}" ${v==mod?"selected":""}>${n}</option>`).join("")}</select></p><p><input type="text" id="key" aria-label="Chave de API" placeholder="Chave do Gemini" value="${esc(k)}" autocomplete="off" style="-webkit-text-security:disc"></p><div class="row"><select id="gm" aria-label="Matéria">${Object.keys(SUB).map(m=>`<option>${m}</option>`).join("")}</select><button class="go" data-gerar>Gerar questão</button></div><p id="st" class="mut" role="status"></p></div>`:"";
+ if(!cur||by(cur.i).o!=org)return abas+(Q.some(q=>q.o==org&&due(q.id))?`<button class="go big" data-go>Fazer questão</button>`:Q.some(q=>q.o==org)?`<p>Nenhuma questão para revisar hoje. Elas voltam depois.</p>`:`<p>Ainda não há questões da Cesgranrio. Importe o arquivo com as questões das provas.</p>`)+imp+ger;
+ const q=by(cur.i),r=cur.r!=null;
+ return abas+`<div class="card mat" ${cor(q.m)}><p><span class="tag">${q.m}</span>, ${q.o=="ia"?"gerada por IA":"Cesgranrio"}</p><p>${q.q}</p>${fig(q)}${q.a.map((a,j)=>`<button class="alt ${r&&j==q.c?"ok":r&&j==cur.r?"no":""}" data-r="${j}">${"ABCDE"[j]}) ${a}</button>`).join("")}
+ ${r?`<div class="res"><h2>${cur.r==q.c?"Acertou.":"Errou. Correta: "+"ABCDE"[q.c]}</h2><p><b>Como resolver:</b> ${q.r||"sem resolução cadastrada"}</p><p><b>Fórmula:</b> ${q.f||"não se aplica"}</p><p><b>Comentário da IA:</b> ${q.k||"sem comentário"}</p></div><button class="go" data-go>Próxima questão</button>`:""}${q.g?` <button data-desc>Descartar questão ruim</button>`:""}</div>`+imp+ger},
+"Fórmulas"(){const vistas=Object.entries(F).map(([m,l])=>[m,l.filter(f=>(S.fv||[]).includes(f[0]))]).filter(x=>x[1].length);
+ const abas=`<div class="row" style="justify-content:start">${Object.keys(F).map(m=>`<button data-fm="${m}" aria-pressed="${m==fm}" style="border:2px solid ${COR[m]}${m==fm?";background:"+COR[m]:""}">${m}</button>`).join("")}</div>`;
+ const t=fx?fx[1].split(";").map(x=>x.split("=")):[];
+ return abas+(fx?`<div class="card mat" ${cor(fm)}><h2>${fx[0]}</h2><p>O que é cada termo?</p>${t.map(([v,n],i)=>`<p><label><b>${v}</b><input type="text" id="t${i}" autocomplete="off"></label>${ver?`<span style="color:var(--ok)">${n}</span>`:""}</p>`).join("")}<div class="row"><button class="go" data-ver>Conferir</button><button data-outra>Outra fórmula</button></div></div>`:`<p>Escolha uma matéria para sortear uma fórmula.</p>`)
+ +(vistas.length?`<details><summary>Fórmulas já vistas</summary>`+vistas.map(([m,l])=>`<div class="card mat" ${cor(m)}><h2>${m}</h2>${l.map(f=>`<p>${f[0]}</p>`).join("")}</div>`).join("")+`</details>`:"")},
+"Conteúdo"(){const tot=Object.values(SUB).flat().length;
+ return `<p>Marque o que já estudou (${(S.sub||[]).length} de ${tot}).</p>`+Object.entries(SUB).map(([m,l])=>`<div class="card mat" ${cor(m)}><h2>${m}</h2>${l.map(t=>{const k=m+": "+t;return `<p class="row"><label><input type="checkbox" data-t="${k}" ${(S.sub||[]).includes(k)?"checked":""}> ${t}</label><a class="b" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+" "+m+" Cesgranrio questões resolvidas")}">Buscar mais</a></p>${videos(k)}`}).join("")}</div>`).join("")},
+"Simulado"(){const o=sim&&!sim.fim?sim.o:so;
+ return `<div class="row" style="justify-content:start;margin-bottom:12px">${[["ces","Cesgranrio"],["ia","IA (estilo Cesgranrio)"]].map(([k,n])=>`<button data-so="${k}" aria-pressed="${k==o}">${n}</button>`).join("")}</div>`+sm(o)}};
+function sm(o){const n=Q.filter(q=>q.o==o).length;
+ if(!sim||sim.o!=o)return `<div class="card"><h2>Simulado ${o=="ces"?"Cesgranrio":"com questões de IA"}</h2><p>Até 60 questões sorteadas, em no máximo 4 horas. Há ${n} no banco.</p>${n?`<button class="go" data-ini="${o}">Começar simulado</button>`:"<p>Adicione questões para começar.</p>"}</div>`;
+ const l=sim.ids.map(by).filter(Boolean);
+ if(sim.fim)return `<div class="card"><h2>Resultado: ${sim.ac} de ${l.length}</h2><p>Em branco contam como erro.</p><button data-zera>Fazer outro</button></div>`;
+ return `<h2 id="rel"></h2>`+l.map((q,i)=>`<div class="card"><p>${i+1}. ${q.q}</p>${fig(q)}${q.a.map((a,j)=>`<button class="alt ${sim.r[i]==j?"sel":""}" data-s="${i},${j}">${"ABCDE"[j]}) ${a}</button>`).join("")}</div>`).join("")+`<button class="go big" data-fim>Entregar simulado</button>`}
+function relogio(){const e=document.getElementById("rel");if(!sim||sim.fim)return;const s=Math.min(14400,Math.floor((Date.now()-sim.ini)/1000));if(s>=14400)return entregar();
+ if(e)e.textContent="⏱ "+[s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,"0")).join(":")+" de 04:00:00"}
+function entregar(){clearInterval(timer);sim.fim=1;sim.ac=0;sim.ids.map(by).filter(Boolean).forEach((q,i)=>{if(sim.r[i]!=null){const ok=sim.r[i]==q.c;sim.ac+=ok;reg(q.id,ok)}});draw()}
+function draw(){N.innerHTML=Object.keys(V).map(k=>`<button data-tab="${k}" ${k==tab?"aria-current=page":""}>${k}</button>`).join("");M.innerHTML=V[tab]();const at=N.querySelector&&N.querySelector("[aria-current]");if(at)N.scrollLeft=at.offsetLeft-N.offsetLeft-40;relogio()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;draw()}
+ else if("go" in d)nova();
+ else if("gerar" in d)gerar();
+ else if("desc" in d){const id=cur.i;Q.splice(Q.findIndex(q=>q.id==id),1);S.imp=(S.imp||[]).filter(x=>"c:"+x.q!=id);S.h=S.h.filter(x=>x.i!=id);S.f=S.f.filter(x=>x!=id);save();cur=null;draw()}
+ else if(d.so){if(sim&&!sim.fim&&d.so!=sim.o)alert("Entregue o simulado em andamento primeiro.");else{so=d.so;draw()}}
+ else if(d.org){org=d.org;draw()}
+ else if(d.per){per=d.per;draw()}
+ else if(d.day){sel=new Date(d.day+"T12:00");draw()}
+ else if(d.mv){sel=new Date(sel.getFullYear(),sel.getMonth()+ +d.mv,1);draw()}
+ else if(d.fm){fm=d.fm;fx=null;sorteia()}
+ else if("outra" in d)sorteia();
+ else if("ver" in d){const v=[...M.querySelectorAll("input[type=text]")].map(x=>x.value);ver=true;draw();v.forEach((x,i)=>document.getElementById("t"+i).value=x)}
+ else if(d.r&&cur.r==null){cur.r=+d.r;reg(cur.i,cur.r==by(cur.i).c);draw()}
+ else if("ini" in d){sim={o:d.ini,ids:Q.filter(q=>q.o==d.ini).map(q=>q.id).sort(()=>Math.random()-.5).slice(0,60),r:{},ini:Date.now()};clearInterval(timer);timer=setInterval(relogio,1000);draw()}
+ else if(d.s){const[i,j]=d.s.split(",");sim.r[i]=+j;b.parentNode.querySelectorAll(".alt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
+ else if("fim" in d)entregar();
+ else if("zera" in d){sim=null;draw()}});
+document.addEventListener("change",async e=>{
+ if(e.target.id=="mod"){guarda("mod",e.target.value);document.getElementById("key").value=guarda("key-"+prov(e.target.value));return}
+ if(e.target.id=="imp"){try{const l=JSON.parse(await e.target.files[0].text());if(!l.every(x=>x.q&&x.m&&x.a.length&&x.a[x.c]!=null))throw 0;l.forEach(add);S.imp=[...(S.imp||[]),...l];save();draw()}catch(x){e.target.insertAdjacentText("afterend"," Arquivo inválido: confira os campos m, q, a e c.")}return}const k=e.target.dataset.t;if(k==null)return;S.sub=e.target.checked?[...(S.sub||[]),k]:S.sub.filter(x=>x!=k);save();if(tab!="Cronograma")draw()});
+if(!S.sub){S.sub=(S.t||[]).flatMap(i=>(SUB[TEMAS[i]]||[]).map(t=>TEMAS[i]+": "+t))}
+draw();
+fetch("questoes.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(l=>{l.forEach(add);draw()}).catch(e=>console.warn("questoes.json não carregado",e));
+</script>
+</body>
+</html>
